@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amplified Media - Operations Team Portal</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            amplified: {
+              dark: '#090D16',
+              slate: '#111827',
+              indigo: '#4F46E5',
+              violet: '#7C3AED',
+              amber: '#F59E0B',
+              cyan: '#06B6D4'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F3F4F6;
+      color: #111827;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E5E7EB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #9CA3AF;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4F46E5;
+    }
+    .nav-tab {
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .nav-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background-color: #F59E0B;
+      border-radius: 3px 3px 0 0;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN SECURITY AUTHENTICATION GATE                              -->
+  <!-- ===================================================================== -->
+  <div id="authGateOverlay" class="fixed inset-0 z-[100] bg-gradient-to-br from-[#090D16] via-[#111827] to-[#1E1B4B] flex items-center justify-center p-4 overflow-y-auto">
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl border border-white/20 overflow-hidden fade-in my-auto">
+      <!-- Top Brand Header -->
+      <div class="bg-[#090D16] px-7 py-6 text-white border-b border-indigo-500/30">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-500/20 border border-indigo-400/50 flex items-center justify-center text-amber-400 text-xl shadow-inner shrink-0">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <div>
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest text-indigo-300 bg-indigo-500/20 px-2 py-0.5 rounded-full mb-1">Authorized Team Access Only</span>
+            <h1 class="font-display font-extrabold text-lg leading-tight text-white">Amplified Media</h1>
+            <p class="text-xs text-slate-300">Operations & Client Campaign Portal</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading Auth State -->
+      <div id="authLoadingState" class="p-8 text-center space-y-3">
+        <div class="w-10 h-10 border-4 border-indigo-500/30 border-t-indigo-600 rounded-full animate-spin mx-auto"></div>
+        <p class="text-xs font-bold text-slate-900">Verifying security session & allowlist...</p>
+      </div>
+
+      <!-- Login Form State -->
+      <div id="authLoginState" class="hidden p-7 space-y-4">
+        <div id="authAlertBox" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium flex items-start gap-2">
+          <i class="fa-solid fa-circle-exclamation text-rose-600 mt-0.5 shrink-0"></i>
+          <span id="authAlertText">Authentication error.</span>
+        </div>
+
+        <div id="authInfoBox" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium flex items-start gap-2">
+          <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5 shrink-0"></i>
+          <span id="authInfoText">Success.</span>
+        </div>
+
+        <!-- Google Sign-In Button -->
+        <div>
+          <button type="button" onclick="handleGoogleSignIn()" id="googleSignInBtn" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-xs sm:text-sm border-2 border-slate-200 hover:border-indigo-600 shadow-sm transition flex items-center justify-center gap-3">
+            <svg class="w-5 h-5" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+        </div>
+
+        <div class="relative flex py-0.5 items-center">
+          <div class="flex-grow border-t border-slate-200"></div>
+          <span class="flex-shrink mx-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">Or sign in with Email</span>
+          <div class="flex-grow border-t border-slate-200"></div>
+        </div>
+
+        <!-- Email & Password Form -->
+        <form id="emailAuthForm" onsubmit="handleEmailPasswordAuth(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-900 mb-1">Authorized Work Email *</label>
+            <div class="relative">
+              <i class="fa-solid fa-envelope text-slate-400 text-xs absolute left-3.5 top-3"></i>
+              <input type="email" id="loginEmailInput" required placeholder="corradojowie@gmail.com or teammate@amplifiedmedia.com" class="w-full pl-9 pr-3 py-2.5 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-bold text-slate-900">Password *</label>
+              <button type="button" onclick="handlePasswordReset()" class="text-[11px] font-bold text-indigo-600 hover:underline">Forgot password?</button>
+            </div>
+            <div class="relative">
+              <i class="fa-solid fa-lock text-slate-400 text-xs absolute left-3.5 top-3"></i>
+              <input type="password" id="loginPasswordInput" required minlength="6" placeholder="••••••••" class="w-full pl-9 pr-3 py-2.5 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none" />
+            </div>
+          </div>
+
+          <div id="registerNameWrapper" class="hidden">
+            <label class="block text-xs font-bold text-slate-900 mb-1">Your Full Name *</label>
+            <div class="relative">
+              <i class="fa-solid fa-user text-slate-400 text-xs absolute left-3.5 top-3"></i>
+              <input type="text" id="registerNameInput" placeholder="e.g. Jowie Corrado" class="w-full pl-9 pr-3 py-2.5 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none" />
+            </div>
+          </div>
+
+          <button type="submit" id="emailAuthSubmitBtn" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-right-to-bracket text-amber-300"></i>
+            <span id="emailAuthSubmitLabel">Sign In to Portal</span>
+          </button>
+        </form>
+
+        <div class="pt-1 border-t border-slate-100 text-center">
+          <button type="button" onclick="toggleAuthMode()" id="toggleAuthModeBtn" class="text-xs font-bold text-indigo-600 hover:text-slate-900 transition">
+            First time signing in with an approved email? <span class="underline">Activate Account</span>
+          </button>
+        </div>
+
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 flex items-start gap-2">
+          <i class="fa-solid fa-shield-halved text-indigo-600 mt-0.5 shrink-0"></i>
+          <span>Protected by Firebase Authentication & Role-Based Database Rules. Only pre-authorized Amplified Media team emails can view or edit records.</span>
+        </div>
+      </div>
+
+      <!-- Access Denied State -->
+      <div id="authDeniedState" class="hidden p-7 text-center space-y-4">
+        <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto">
+          <i class="fa-solid fa-ban"></i>
+        </div>
+        <div>
+          <h2 class="font-display font-extrabold text-lg text-slate-900">Access Restricted</h2>
+          <p class="text-xs text-slate-600 mt-1">
+            The account <strong id="deniedUserEmail" class="text-rose-700"></strong> is not on the authorized team allowlist for Amplified Media.
+          </p>
+        </div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-800 text-left">
+          <strong>Need access?</strong> Ask your Portal Administrator (<strong>Jowie Corrado</strong>) to add your email address in the Admin Panel, then click Refresh Access below.
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2 pt-2">
+          <button type="button" onclick="recheckCurrentUserAuthorization()" class="flex-1 py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition">
+            <i class="fa-solid fa-rotate mr-1"></i> Refresh Access
+          </button>
+          <button type="button" onclick="handleSignOut()" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+            <i class="fa-solid fa-arrow-right-from-bracket mr-1"></i> Back to Sign In
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP NAVIGATION HEADER -->
+  <header class="bg-[#090D16] text-white shadow-lg sticky top-0 z-40 border-b border-indigo-500/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Row -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-amber-300 shadow">
+              <i class="fa-solid fa-bolt text-sm"></i>
+            </div>
+            <h1 class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">
+              Amplified Media — Operations Team Portal
+            </h1>
+            <span id="cloudSyncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-400/40">
+              <span id="cloudSyncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              <span id="cloudSyncText">Connecting Live Sync...</span>
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 mt-0.5 flex items-center gap-1.5">
+            <i class="fa-solid fa-layer-group text-amber-400 text-xs"></i>
+            <span>Marketing Agency Operations, Client Campaigns & Deliverable Hub &bull; Managed by <strong class="text-white">Jowie Corrado</strong></span>
+          </p>
+        </div>
+
+        <!-- Authenticated User, Admin Panel & Quick Actions -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1.5 bg-[#111827] px-2.5 py-1 rounded-lg border border-indigo-500/40">
+            <i class="fa-solid fa-user-shield text-amber-400 text-xs"></i>
+            <span id="authUserBadgeText" class="text-white text-xs font-bold truncate max-w-[160px]" title="Verified Session">Verifying...</span>
+            <span id="authRoleBadge" class="px-1.5 py-0.5 rounded bg-indigo-500/25 text-indigo-300 text-[10px] font-extrabold uppercase">Member</span>
+          </div>
+          <button type="button" id="adminPanelHeaderBtn" onclick="openAdminPanelModal()" title="Manage Authorized Emails & Team Access" class="hidden px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold border border-emerald-400/40 shadow transition flex items-center gap-1.5">
+            <i class="fa-solid fa-user-lock"></i> Admin Panel
+          </button>
+          <button onclick="exportDataJSON()" title="Download JSON backup of all clients, tasks & archive" class="px-3 py-1.5 rounded-lg bg-[#111827] hover:bg-slate-800 text-slate-100 text-xs font-medium border border-slate-700 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-download text-indigo-400"></i> Backup
+          </button>
+          <button onclick="openItemModal()" class="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow transition flex items-center gap-1.5">
+            <i class="fa-solid fa-plus"></i> Add Client / Campaign
+          </button>
+          <button type="button" onclick="handleSignOut()" title="Sign out of portal" class="px-2.5 py-1.5 rounded-lg bg-rose-950/80 hover:bg-rose-700 text-rose-200 hover:text-white text-xs font-bold border border-rose-500/40 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span class="hidden sm:inline">Sign Out</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Navigation Tabs -->
+      <nav class="flex items-center gap-1 sm:gap-4 border-t border-white/10 pt-1 overflow-x-auto no-scrollbar">
+        <button id="tab-overview" onclick="switchPage('overview')" class="nav-tab active px-3 sm:px-4 py-3 text-sm font-semibold text-white whitespace-nowrap flex items-center gap-2">
+          <i class="fa-solid fa-chart-line text-indigo-400"></i>
+          <span>1. Agency Command Center</span>
+        </button>
+        <button id="tab-directory" onclick="switchPage('directory')" class="nav-tab px-3 sm:px-4 py-3 text-sm font-medium text-slate-300 hover:text-white whitespace-nowrap flex items-center gap-2">
+          <i class="fa-solid fa-briefcase text-indigo-400"></i>
+          <span>2. Clients, Campaigns & Creators</span>
+          <span id="navItemCount" class="ml-1 px-2 py-0.5 text-xs font-bold rounded-full bg-[#111827] text-amber-400 border border-indigo-500/30">0</span>
+        </button>
+        <button id="tab-pipeline" onclick="switchPage('pipeline')" class="nav-tab px-3 sm:px-4 py-3 text-sm font-medium text-slate-300 hover:text-white whitespace-nowrap flex items-center gap-2">
+          <i class="fa-solid fa-kanban text-indigo-400"></i>
+          <span>3. Production & Deliverable Pipeline</span>
+        </button>
+        <button id="tab-deleted" onclick="switchPage('deleted')" class="nav-tab px-3 sm:px-4 py-3 text-sm font-medium text-slate-300 hover:text-white whitespace-nowrap flex items-center gap-2">
+          <i class="fa-solid fa-box-archive text-rose-400"></i>
+          <span>4. Archive & Audit Log</span>
+          <span id="navDeletedCount" class="ml-1 px-2 py-0.5 text-xs font-bold rounded-full bg-rose-950 text-rose-200 border border-rose-500/40">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 1: AGENCY COMMAND CENTER                                         -->
+    <!-- ===================================================================== -->
+    <section id="page-overview" class="fade-in space-y-6">
+      <!-- Welcome Hero Banner -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-[#090D16] via-[#1E1B4B] to-[#4F46E5] p-6 sm:p-8 text-white relative">
+          <div class="max-w-3xl relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/40 text-amber-300 text-xs font-bold mb-3 border border-amber-400/30">
+              <i class="fa-solid fa-sparkles"></i> Amplified Media Operations Hub
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">
+              Welcome to the Amplified Media Operations Team Portal!
+            </h2>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-5">
+              Centralized workspace for our marketing agency team to track <strong>active client retainers</strong>, <strong>campaigns in production</strong>, <strong>talent & media partners</strong>, and <strong>prospective leads</strong>. All updates sync in real time with full team attribution and role-based email access control.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="openItemModal()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-md transition flex items-center gap-2">
+                <i class="fa-solid fa-plus"></i> Add Client / Campaign / Partner
+              </button>
+              <button onclick="switchPage('pipeline')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm border border-white/25 transition flex items-center gap-2">
+                <i class="fa-solid fa-kanban text-amber-300"></i> Open Production Pipeline
+              </button>
+              <button onclick="copyAgencyStatusBrief()" class="px-4 py-2.5 rounded-xl bg-indigo-500/40 hover:bg-indigo-500/60 text-white font-semibold text-sm border border-indigo-300/30 transition flex items-center gap-2">
+                <i class="fa-solid fa-clipboard-list text-amber-300"></i> Copy Team Status Brief
+              </button>
+            </div>
+          </div>
+          <div class="hidden lg:flex items-center justify-center absolute right-10 top-1/2 -translate-y-1/2 opacity-15 pointer-events-none">
+            <i class="fa-solid fa-bullhorn text-[145px] text-amber-300"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 border-l-4 border-l-slate-900 shadow-sm flex items-start justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Records</p>
+            <h3 id="kpiTotalItems" class="text-3xl font-display font-extrabold text-slate-900 mt-1">0</h3>
+            <p class="text-xs text-slate-500 mt-1.5">Clients, campaigns & partners</p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-slate-900/10 text-slate-900 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-folder-open"></i>
+          </div>
+        </div>
+
+        <div onclick="filterDirectoryByStatus('Active')" class="cursor-pointer bg-white p-5 rounded-xl border border-slate-200 border-l-4 border-l-indigo-600 hover:border-indigo-500 shadow-sm flex items-start justify-between transition">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Active Retainers / Live</p>
+            <h3 id="kpiActiveItems" class="text-3xl font-display font-extrabold text-indigo-600 mt-1">0</h3>
+            <p class="text-xs text-slate-600 font-medium mt-1.5 flex items-center gap-1">
+              <span>Running campaigns</span> <i class="fa-solid fa-arrow-right text-[10px] text-indigo-600"></i>
+            </p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-rocket"></i>
+          </div>
+        </div>
+
+        <div onclick="filterDirectoryByStatus('In Production')" class="cursor-pointer bg-white p-5 rounded-xl border border-slate-200 border-l-4 border-l-teal-600 hover:border-teal-500 shadow-sm flex items-start justify-between transition">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-teal-700">In Production / Onboarding</p>
+            <h3 id="kpiProductionItems" class="text-3xl font-display font-extrabold text-teal-600 mt-1">0</h3>
+            <p class="text-xs text-slate-600 font-medium mt-1.5 flex items-center gap-1">
+              <span>Creative & setup</span> <i class="fa-solid fa-arrow-right text-[10px] text-teal-600"></i>
+            </p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+        </div>
+
+        <div onclick="filterDirectoryByStatus('Lead')" class="cursor-pointer bg-white p-5 rounded-xl border border-slate-200 border-l-4 border-l-amber-500 hover:border-amber-400 shadow-sm flex items-start justify-between transition">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-700">Pipeline Leads / Proposals</p>
+            <h3 id="kpiLeadItems" class="text-3xl font-display font-extrabold text-amber-600 mt-1">0</h3>
+            <p class="text-xs text-slate-600 font-medium mt-1.5 flex items-center gap-1">
+              <span>Discovery & pitch</span> <i class="fa-solid fa-arrow-right text-[10px] text-amber-600"></i>
+            </p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-bullseye"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marketing Channels Breakdown + Recent Activity -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-slate-900">Coverage Across Agency Service Lines</h3>
+              <p class="text-xs text-slate-500">Click any marketing channel or service line to filter the directory.</p>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200">Live Breakdown</span>
+          </div>
+          <div id="serviceBreakdownChart" class="space-y-2.5"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display font-bold text-base text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-bolt text-amber-500"></i> Recent Updates
+              </h3>
+              <button onclick="switchPage('directory')" class="text-xs font-bold text-indigo-600 hover:underline">See All</button>
+            </div>
+            <div id="recentItemsList" class="space-y-3"></div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100">
+            <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-100 text-xs text-indigo-950">
+              <strong>Fresh Cloud Workspace:</strong> Your database starts clean and empty. Add your first client, campaign, or creator partner using <strong>+ Add Client / Campaign</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 2: CLIENTS, CAMPAIGNS & CREATORS DIRECTORY                       -->
+    <!-- ===================================================================== -->
+    <section id="page-directory" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+          <div>
+            <h2 class="font-display font-extrabold text-xl text-slate-900">Clients, Campaigns & Creators Directory</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Search and manage active client accounts, campaigns, media buyers, and creative partners.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="exportFilteredCSV()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-file-csv text-amber-400"></i> Export CSV
+            </button>
+            <button onclick="openItemModal()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> Add Record
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-900 mb-1">Keyword / Contact / Brand</label>
+            <input type="text" id="filterSearch" oninput="applyDirectoryFilters()" placeholder="Brand, contact, email, platform..." class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-900 mb-1">Service Line / Channel</label>
+            <select id="filterService" onchange="applyDirectoryFilters()" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 outline-none">
+              <option value="ALL">All Agency Services</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-900 mb-1">Record Type</label>
+            <select id="filterCategory" onchange="applyDirectoryFilters()" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 outline-none">
+              <option value="ALL">All Types</option>
+              <option value="Client Account">Client Account</option>
+              <option value="Campaign">Campaign</option>
+              <option value="Creator / Talent">Creator / Talent</option>
+              <option value="Media Vendor">Media / Production Vendor</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-900 mb-1">Status</label>
+            <select id="filterStatus" onchange="applyDirectoryFilters()" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 outline-none">
+              <option value="ALL">All Statuses</option>
+              <option value="Active">Active / Live</option>
+              <option value="In Production">In Production / Onboarding</option>
+              <option value="Lead">Lead / Proposal</option>
+              <option value="Completed">Completed / Paused</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs">
+          <span id="directoryResultCount" class="font-bold text-slate-900">Showing 0 records</span>
+          <button onclick="resetDirectoryFilters()" class="text-indigo-600 hover:underline font-bold">
+            <i class="fa-solid fa-rotate-left mr-1"></i> Reset Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="directoryEmptyState" class="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">
+        <div class="w-12 h-12 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto text-xl">
+          <i class="fa-solid fa-folder-plus"></i>
+        </div>
+        <h3 class="font-display font-bold text-base text-slate-900">No client or campaign records yet</h3>
+        <p class="text-xs text-slate-500 max-w-md mx-auto">Click below to add your first Amplified Media client account, active campaign, or creator partner.</p>
+        <div class="flex justify-center gap-2 pt-2">
+          <button onclick="resetDirectoryFilters()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Clear Filters</button>
+          <button onclick="openItemModal()" class="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold">+ Add New Record</button>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="directoryCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 3: PRODUCTION & DELIVERABLE PIPELINE (KANBAN BOARD)              -->
+    <!-- ===================================================================== -->
+    <section id="page-pipeline" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display font-extrabold text-xl text-slate-900">Production & Campaign Pipeline</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Visual workflow across Leads/Proposals, In Production, Active/Live, and Completed.</p>
+        </div>
+        <button onclick="openItemModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5 self-start sm:self-auto">
+          <i class="fa-solid fa-plus text-amber-300"></i> New Pipeline Card
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Column 1: Lead / Proposal -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Lead / Proposal
+            </span>
+            <span id="pipeCount-Lead" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">0</span>
+          </div>
+          <div id="pipeCol-Lead" class="space-y-3 min-h-[260px]"></div>
+        </div>
+
+        <!-- Column 2: In Production -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-teal-700 flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span> In Production
+            </span>
+            <span id="pipeCount-InProduction" class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">0</span>
+          </div>
+          <div id="pipeCol-InProduction" class="space-y-3 min-h-[260px]"></div>
+        </div>
+
+        <!-- Column 3: Active / Live -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span> Active / Live
+            </span>
+            <span id="pipeCount-Active" class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">0</span>
+          </div>
+          <div id="pipeCol-Active" class="space-y-3 min-h-[260px]"></div>
+        </div>
+
+        <!-- Column 4: Completed -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span> Completed
+            </span>
+            <span id="pipeCount-Completed" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">0</span>
+          </div>
+          <div id="pipeCol-Completed" class="space-y-3 min-h-[260px]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 4: ARCHIVE & AUDIT LOG                                           -->
+    <!-- ===================================================================== -->
+    <section id="page-deleted" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+          <div>
+            <h2 class="font-display font-extrabold text-xl text-slate-900">Archive & Audit Log</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Archived client and campaign records with 1-click restoration and full team member attribution.</p>
+          </div>
+          <input type="text" id="deletedSearchInput" oninput="renderDeletedPage()" placeholder="Search archived records..." class="w-full sm:w-72 px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none" />
+        </div>
+
+        <div id="deletedEmptyState" class="py-12 text-center space-y-2">
+          <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center mx-auto text-lg">
+            <i class="fa-solid fa-box-archive"></i>
+          </div>
+          <h3 class="font-display font-bold text-base text-slate-900">No archived records</h3>
+          <p class="text-xs text-slate-500">Deleted records are safely logged here so nothing is lost accidentally.</p>
+        </div>
+
+        <div id="deletedCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#090D16] text-slate-300 text-xs py-4 px-4 mt-10 border-t border-indigo-500/30">
+    <div class="max-w-7xl mx-auto flex items-center justify-center text-center">
+      <span><strong>Amplified Media — Operations Team Portal</strong> &bull; Administered by <strong class="text-amber-400">Jowie Corrado</strong></span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: ADD / EDIT CLIENT, CAMPAIGN OR PARTNER                       -->
+  <!-- ===================================================================== -->
+  <div id="itemModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="bg-[#090D16] text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 id="modalTitle" class="font-display font-extrabold text-lg">Add Client / Campaign / Partner</h3>
+          <p class="text-xs text-slate-300 mt-0.5">Logged automatically under your authenticated account</p>
+        </div>
+        <button type="button" onclick="closeItemModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="itemForm" onsubmit="saveItemForm(event)" class="p-6 overflow-y-auto space-y-4 flex-1">
+        <input type="hidden" id="itemId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-900 mb-1">Brand / Campaign / Partner Name *</label>
+            <input type="text" id="formName" required placeholder="e.g. Apex Fitness — Q1 Paid Social Launch" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-900 mb-1">Status *</label>
+            <select id="formStatus" class="w-full px-3 py-2 text-xs font-bold border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none">
+              <option value="Active">Active / Live</option>
+              <option value="In Production">In Production / Onboarding</option>
+              <option value="Lead">Lead / Proposal</option>
+              <option value="Completed">Completed / Paused</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-900 mb-1">Record Type *</label>
+            <select id="formCategory" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none">
+              <option value="Client Account">Client Account</option>
+              <option value="Campaign">Campaign</option>
+              <option value="Creator / Talent">Creator / Talent</option>
+              <option value="Media Vendor">Media / Production Vendor</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-900 mb-1">Primary Contact Name *</label>
+            <input type="text" id="formContactName" required placeholder="e.g. Sarah Jenkins" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-900 mb-1">Budget / Retainer Tier</label>
+            <input type="text" id="formBudget" placeholder="e.g. $5,000/mo or $15k Campaign" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-900 mb-1">Contact Email *</label>
+            <input type="email" id="formEmail" required placeholder="contact@brand.com" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-900 mb-1">Phone / Handle / Website</label>
+            <input type="text" id="formPhone" placeholder="(555) 234-5678 or @brandhandle" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none" />
+          </div>
+        </div>
+
+        <!-- Agency Service Capabilities -->
+        <div>
+          <label class="block text-xs font-extrabold text-slate-900 mb-2">Marketing Services & Deliverables *</label>
+          <div id="formServicesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-44 overflow-y-auto p-3 rounded-xl bg-slate-50 border border-slate-200"></div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-900 mb-1">Campaign Brief, KPIs & Team Notes</label>
+          <textarea id="formNotes" rows="3" placeholder="Deliverables, target ROAS, creative asset links, deadlines..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-200">
+          <button type="button" onclick="closeItemModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: TEAM COMMENTS THREAD                                         -->
+  <!-- ===================================================================== -->
+  <div id="commentThreadModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-lg w-full overflow-hidden">
+      <div class="bg-[#090D16] text-white px-5 py-3.5 flex items-center justify-between">
+        <div>
+          <h3 id="commentModalTitle" class="font-display font-extrabold text-base">Team Updates & Notes</h3>
+          <p id="commentModalAuditMeta" class="text-[11px] text-slate-300"></p>
+        </div>
+        <button type="button" onclick="closeCommentThreadModal()" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-5 space-y-3">
+        <div id="commentThreadList" class="space-y-2 max-h-56 overflow-y-auto p-3 rounded-xl bg-slate-50 border border-slate-200"></div>
+        <form onsubmit="submitThreadComment(event)" class="flex gap-2 pt-2 border-t border-slate-200">
+          <input type="hidden" id="commentThreadItemId" />
+          <input type="text" id="threadCommentInput" required placeholder="Write a campaign update for the team..." class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-xl" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Post</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: ADMIN PANEL (AUTHORIZED USERS & ACCESS CONTROL)              -->
+  <!-- ===================================================================== -->
+  <div id="adminPanelModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full overflow-hidden flex flex-col max-h-[90vh]">
+      <!-- Modal Header -->
+      <div class="bg-[#090D16] px-6 py-4 text-white flex items-center justify-between border-b border-indigo-500/30">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 text-lg">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-base sm:text-lg">Admin Panel — Amplified Media Access Control</h3>
+            <p class="text-xs text-slate-300">Only email addresses listed below can sign into this portal.</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAdminPanelModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto space-y-5 flex-1">
+        <!-- Add Authorized User Form -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900">
+              <i class="fa-solid fa-user-plus text-indigo-600 mr-1"></i> Authorize New Team Member
+            </h4>
+            <span class="text-[11px] text-slate-500">Supports Google Sign-In & Email/Password</span>
+          </div>
+          <form onsubmit="addAuthorizedUserFromAdmin(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <input type="email" id="adminNewUserEmail" required placeholder="teammate@amplifiedmedia.com *" class="sm:col-span-5 px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none" />
+            <input type="text" id="adminNewUserName" required placeholder="Full Name *" class="sm:col-span-4 px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none" />
+            <select id="adminNewUserRole" class="sm:col-span-3 px-2.5 py-2 text-xs font-bold bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none">
+              <option value="member">Team Member</option>
+              <option value="admin">Admin</option>
+            </select>
+            <div class="sm:col-span-9">
+              <input type="text" id="adminNewUserTitle" placeholder="Role / Department (e.g. Media Buyer, Account Strategist)" class="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none" />
+            </div>
+            <div class="sm:col-span-3">
+              <button type="submit" class="w-full h-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-plus text-amber-300"></i> Grant Access
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Authorized Users List -->
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900">
+            Active Authorized Accounts (<span id="adminAuthorizedCount">0</span>)
+          </h4>
+          <div id="adminAuthorizedUsersList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Firestore Security Rules Helper -->
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold text-amber-900">
+              <i class="fa-solid fa-shield-halved mr-1"></i> Database-Level Protection (Firestore Rules)
+            </h4>
+            <button type="button" onclick="copyFirestoreRules()" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold transition">
+              <i class="fa-regular fa-copy mr-1"></i> Copy Security Rules
+            </button>
+          </div>
+          <p class="text-[11px] text-amber-800">
+            Paste these rules into your Firebase Console (<strong>Databases &amp; Storage &gt; Cloud Firestore &gt; Rules</strong>) so unauthorized users cannot query data even via browser dev tools.
+          </p>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+        <span class="text-[11px] text-slate-500">Changes sync immediately across all active sessions.</span>
+        <button type="button" onclick="closeAdminPanelModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotification" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-indigo-500/40 flex items-center gap-2.5 text-xs font-semibold">
+    <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastMessage">Saved!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC (FIREBASE AUTH + REAL-TIME FIRESTORE)    -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      sendPasswordResetEmail,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      collection
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // FIREBASE PROJECT WEB APP CONFIG: amplified-media
+    // =========================================================================
+    const EXTERNAL_CLOUD_CONFIG = {
+      apiKey: "AIzaSyAnVGp9RtRPJiSDri79a4PlC9FShUfSoJc",
+      authDomain: "amplified-media.firebaseapp.com",
+      projectId: "amplified-media",
+      storageBucket: "amplified-media.firebasestorage.app",
+      messagingSenderId: "958153260348",
+      appId: "1:958153260348:web:27102ac0aa10597248b239"
+    };
+
+    const BOOTSTRAP_ADMIN_EMAIL = "corradojowie@gmail.com";
+
+    window.CloudSync = {
+      enabled: false,
+      ready: false,
+      configured: true,
+      app: null,
+      db: null,
+      auth: null,
+      user: null,
+      userRecord: null,
+      appId: "amplified-media-portal",
+      unsubscribers: [],
+
+      async init(onRemoteUpdateCallback) {
+        this._callback = onRemoteUpdateCallback;
+        try {
+          this.app = initializeApp(EXTERNAL_CLOUD_CONFIG);
+          this.db = getFirestore(this.app);
+          this.auth = getAuth(this.app);
+
+          onAuthStateChanged(this.auth, async (firebaseUser) => {
+            if (!firebaseUser) {
+              this.cleanupListeners();
+              this.enabled = false;
+              this.user = null;
+              this.userRecord = null;
+              this.updateBadge("Signed Out", "bg-slate-500/20 text-slate-200 border-slate-400/40", "bg-slate-400");
+              if (typeof window.showAuthLoginScreen === "function") {
+                window.showAuthLoginScreen();
+              }
+              return;
+            }
+
+            this.user = firebaseUser;
+            await this.verifyAndStartSession(firebaseUser);
+          });
+
+          return true;
+        } catch (err) {
+          console.error("Firebase init error:", err);
+          this.updateBadge("Auth Config Error", "bg-rose-500/20 text-rose-200 border-rose-400/40", "bg-rose-400");
+          if (typeof window.showAuthLoginScreen === "function") {
+            window.showAuthLoginScreen("Firebase initialization failed: " + err.message);
+          }
+          return false;
+        }
+      },
+
+      cleanupListeners() {
+        this.unsubscribers.forEach(unsub => {
+          try { unsub(); } catch (e) {}
+        });
+        this.unsubscribers = [];
+      },
+
+      async verifyAndStartSession(firebaseUser) {
+        const email = (firebaseUser.email || "").trim().toLowerCase();
+        if (!email) {
+          if (typeof window.showAuthDeniedScreen === "function") {
+            window.showAuthDeniedScreen("No email associated with account");
+          }
+          return;
+        }
+
+        try {
+          const allowRef = doc(this.db, "artifacts", this.appId, "public", "data", "authorized_users", email);
+          let allowSnap = await getDoc(allowRef);
+
+          // Auto-bootstrap corradojowie@gmail.com as Primary Super-Admin on first login
+          if (!allowSnap.exists() && email === BOOTSTRAP_ADMIN_EMAIL.toLowerCase()) {
+            const adminSeed = {
+              email: email,
+              name: firebaseUser.displayName || "Jowie Corrado",
+              role: "admin",
+              title: "Super Admin & Operations Lead",
+              addedBy: "System Bootstrap",
+              addedAt: new Date().toISOString()
+            };
+            await setDoc(allowRef, adminSeed);
+            allowSnap = await getDoc(allowRef);
+          }
+
+          if (!allowSnap.exists()) {
+            this.enabled = false;
+            this.cleanupListeners();
+            if (typeof window.showAuthDeniedScreen === "function") {
+              window.showAuthDeniedScreen(email);
+            }
+            return;
+          }
+
+          const authData = allowSnap.data();
+          if (email === BOOTSTRAP_ADMIN_EMAIL.toLowerCase() && authData.role !== "admin") {
+            authData.role = "admin";
+          }
+
+          this.userRecord = {
+            email,
+            name: authData.name || firebaseUser.displayName || email.split("@")[0],
+            role: authData.role || "member",
+            title: authData.title || "Team Member"
+          };
+
+          this.enabled = true;
+          this.updateBadge("Live Cloud Sync Active", "bg-emerald-500/20 text-emerald-200 border-emerald-400/40", "bg-emerald-400");
+
+          if (typeof window.onAuthorizedSessionReady === "function") {
+            window.onAuthorizedSessionReady(this.userRecord);
+          }
+
+          this.startFirestoreListeners();
+        } catch (err) {
+          console.error("Allowlist verification error:", err);
+          if (err.code === "permission-denied") {
+            if (typeof window.showAuthDeniedScreen === "function") {
+              window.showAuthDeniedScreen(email + " (Database Security Rules rejected access — ensure Firestore Rules are published)");
+            }
+          } else {
+            if (typeof window.showAuthLoginScreen === "function") {
+              window.showAuthLoginScreen("Could not verify authorization: " + err.message);
+            }
+          }
+        }
+      },
+
+      startFirestoreListeners() {
+        this.cleanupListeners();
+        const itemsCol = collection(this.db, "artifacts", this.appId, "public", "data", "agency_records");
+        const deletedCol = collection(this.db, "artifacts", this.appId, "public", "data", "archived_records");
+        const authUsersCol = collection(this.db, "artifacts", this.appId, "public", "data", "authorized_users");
+
+        const unsubItems = onSnapshot(
+          itemsCol,
+          (snapshot) => {
+            const remoteItems = [];
+            snapshot.forEach((docSnap) => {
+              remoteItems.push(docSnap.data());
+            });
+            this.ready = true;
+            if (this._callback) this._callback({ type: "items", data: remoteItems });
+          },
+          (err) => {
+            console.error("Records sync error:", err);
+            this.updateBadge("Sync Reconnecting...", "bg-amber-500/20 text-amber-200 border-amber-400/40", "bg-amber-400");
+          }
+        );
+
+        const unsubDeleted = onSnapshot(
+          deletedCol,
+          (snapshot) => {
+            const remoteDeleted = [];
+            snapshot.forEach((docSnap) => {
+              remoteDeleted.push(docSnap.data());
+            });
+            if (this._callback) this._callback({ type: "deleted", data: remoteDeleted });
+          },
+          (err) => {
+            console.error("Archive sync error:", err);
+          }
+        );
+
+        const unsubAuthUsers = onSnapshot(
+          authUsersCol,
+          (snapshot) => {
+            const usersList = [];
+            snapshot.forEach((docSnap) => {
+              usersList.push(docSnap.data());
+            });
+            if (this._callback) this._callback({ type: "authorized_users", data: usersList });
+          },
+          (err) => {
+            console.error("Authorized users listener error:", err);
+          }
+        );
+
+        this.unsubscribers.push(unsubItems, unsubDeleted, unsubAuthUsers);
+      },
+
+      async signInWithGoogle() {
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        return await signInWithPopup(this.auth, provider);
+      },
+
+      async signInEmail(email, password) {
+        return await signInWithEmailAndPassword(this.auth, email, password);
+      },
+
+      async registerEmail(email, password, fullName) {
+        const cred = await createUserWithEmailAndPassword(this.auth, email, password);
+        if (fullName) {
+          await updateProfile(cred.user, { displayName: fullName });
+        }
+        return cred;
+      },
+
+      async sendPasswordReset(email) {
+        return await sendPasswordResetEmail(this.auth, email);
+      },
+
+      async signOutUser() {
+        this.cleanupListeners();
+        this.enabled = false;
+        this.user = null;
+        this.userRecord = null;
+        if (this.auth) {
+          await signOut(this.auth);
+        }
+      },
+
+      async addAuthorizedUser(userObj) {
+        if (!this.enabled || !this.db) return;
+        const cleanEmail = userObj.email.trim().toLowerCase();
+        const ref = doc(this.db, "artifacts", this.appId, "public", "data", "authorized_users", cleanEmail);
+        await setDoc(ref, {
+          email: cleanEmail,
+          name: userObj.name.trim(),
+          role: userObj.role || "member",
+          title: (userObj.title || "").trim(),
+          addedBy: this.userRecord ? this.userRecord.name : "Admin",
+          addedAt: new Date().toISOString()
+        });
+      },
+
+      async removeAuthorizedUser(email) {
+        if (!this.enabled || !this.db) return;
+        const cleanEmail = email.trim().toLowerCase();
+        if (cleanEmail === BOOTSTRAP_ADMIN_EMAIL.toLowerCase()) {
+          throw new Error("Primary super-admin cannot be removed.");
+        }
+        const ref = doc(this.db, "artifacts", this.appId, "public", "data", "authorized_users", cleanEmail);
+        await deleteDoc(ref);
+      },
+
+      updateBadge(label, pillClasses, dotClass) {
+        const badge = document.getElementById("cloudSyncBadge");
+        const dot = document.getElementById("cloudSyncDot");
+        const text = document.getElementById("cloudSyncText");
+        if (badge) {
+          badge.className = `inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border transition ${pillClasses}`;
+        }
+        if (dot) {
+          dot.className = `w-2 h-2 rounded-full ${dotClass}`;
+        }
+        if (text) {
+          text.textContent = label;
+        }
+      },
+
+      async saveItem(itemObj) {
+        if (!this.enabled || !this.user) return;
+        const ref = doc(this.db, "artifacts", this.appId, "public", "data", "agency_records", itemObj.id);
+        await setDoc(ref, itemObj);
+      },
+
+      async removeItem(itemId) {
+        if (!this.enabled || !this.user) return;
+        const ref = doc(this.db, "artifacts", this.appId, "public", "data", "agency_records", itemId);
+        await deleteDoc(ref);
+      },
+
+      async saveArchivedItem(archivedObj) {
+        if (!this.enabled || !this.user) return;
+        const ref = doc(this.db, "artifacts", this.appId, "public", "data", "archived_records", archivedObj.id);
+        await setDoc(ref, archivedObj);
+      },
+
+      async removeArchivedItem(itemId) {
+        if (!this.enabled || !this.user) return;
+        const ref = doc(this.db, "artifacts", this.appId, "public", "data", "archived_records", itemId);
+        await deleteDoc(ref);
+      }
+    };
+  </script>
+
+  <script>
+    const AGENCY_SERVICES = [
+      "Paid Social & Meta Ads",
+      "Google Search & PPC Management",
+      "Short-Form Video & UGC Production",
+      "Influencer & Creator Partnerships",
+      "SEO & Content Marketing",
+      "Brand Identity & Graphic Design",
+      "Web Design & Conversion Rate Optimization (CRO)",
+      "Email & SMS Lifecycle Marketing",
+      "Social Media Management",
+      "PR & Media Outreach"
+    ];
+
+    let agencyItems = [];
+    let archivedItems = [];
+    let authorizedUsers = [];
+    let currentAuthProfile = null;
+    let isRegisterMode = false;
+
+    window.onload = async function () {
+      populateDropdownOptions();
+      renderAllViews();
+
+      if (window.CloudSync) {
+        await window.CloudSync.init((update) => {
+          if (update.type === "items") {
+            agencyItems = update.data;
+            renderAllViews();
+          } else if (update.type === "deleted") {
+            archivedItems = update.data;
+            renderAllViews();
+          } else if (update.type === "authorized_users") {
+            authorizedUsers = update.data.sort((a, b) => {
+              if (a.role === "admin" && b.role !== "admin") return -1;
+              if (a.role !== "admin" && b.role === "admin") return 1;
+              return (a.name || a.email).localeCompare(b.name || b.email);
+            });
+            renderAdminAuthorizedUsersList();
+          }
+        });
+      }
+    };
+
+    // AUTHENTICATION UI CONTROLLERS
+    window.showAuthLoginScreen = function (errorMsg = "", infoMsg = "") {
+      const overlay = document.getElementById("authGateOverlay");
+      document.getElementById("authLoadingState").classList.add("hidden");
+      document.getElementById("authDeniedState").classList.add("hidden");
+      document.getElementById("authLoginState").classList.remove("hidden");
+      overlay.classList.remove("hidden");
+
+      const alertBox = document.getElementById("authAlertBox");
+      const infoBox = document.getElementById("authInfoBox");
+      if (errorMsg) {
+        document.getElementById("authAlertText").textContent = errorMsg;
+        alertBox.classList.remove("hidden");
+      } else {
+        alertBox.classList.add("hidden");
+      }
+      if (infoMsg) {
+        document.getElementById("authInfoText").textContent = infoMsg;
+        infoBox.classList.remove("hidden");
+      } else {
+        infoBox.classList.add("hidden");
+      }
+    };
+
+    window.showAuthDeniedScreen = function (email) {
+      const overlay = document.getElementById("authGateOverlay");
+      document.getElementById("authLoadingState").classList.add("hidden");
+      document.getElementById("authLoginState").classList.add("hidden");
+      document.getElementById("authDeniedState").classList.remove("hidden");
+      document.getElementById("deniedUserEmail").textContent = email;
+      overlay.classList.remove("hidden");
+    };
+
+    window.onAuthorizedSessionReady = function (profile) {
+      currentAuthProfile = profile;
+      document.getElementById("authGateOverlay").classList.add("hidden");
+
+      const userBadge = document.getElementById("authUserBadgeText");
+      const roleBadge = document.getElementById("authRoleBadge");
+      const adminBtn = document.getElementById("adminPanelHeaderBtn");
+
+      if (userBadge) {
+        userBadge.textContent = profile.name;
+        userBadge.title = `${profile.name} (${profile.email})`;
+      }
+      if (roleBadge) {
+        if (profile.role === "admin") {
+          roleBadge.textContent = "Admin";
+          roleBadge.className = "px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-300 text-[10px] font-extrabold uppercase";
+        } else {
+          roleBadge.textContent = "Member";
+          roleBadge.className = "px-1.5 py-0.5 rounded bg-indigo-500/25 text-indigo-300 text-[10px] font-extrabold uppercase";
+        }
+      }
+      if (adminBtn) {
+        if (profile.role === "admin") {
+          adminBtn.classList.remove("hidden");
+        } else {
+          adminBtn.classList.add("hidden");
+        }
+      }
+    };
+
+    function toggleAuthMode() {
+      isRegisterMode = !isRegisterMode;
+      const nameWrap = document.getElementById("registerNameWrapper");
+      const nameInp = document.getElementById("registerNameInput");
+      const submitLabel = document.getElementById("emailAuthSubmitLabel");
+      const toggleBtn = document.getElementById("toggleAuthModeBtn");
+
+      if (isRegisterMode) {
+        nameWrap.classList.remove("hidden");
+        nameInp.required = true;
+        submitLabel.textContent = "Activate & Create Password";
+        toggleBtn.innerHTML = 'Already have an account password? <span class="underline">Back to Sign In</span>';
+      } else {
+        nameWrap.classList.add("hidden");
+        nameInp.required = false;
+        submitLabel.textContent = "Sign In to Portal";
+        toggleBtn.innerHTML = 'First time signing in with an approved email? <span class="underline">Activate Account</span>';
+      }
+    }
+
+    async function handleGoogleSignIn() {
+      try {
+        showAuthLoginScreen();
+        await window.CloudSync.signInWithGoogle();
+      } catch (err) {
+        showAuthLoginScreen(formatFirebaseAuthError(err));
+      }
+    }
+
+    async function handleEmailPasswordAuth(event) {
+      event.preventDefault();
+      const email = document.getElementById("loginEmailInput").value.trim().toLowerCase();
+      const password = document.getElementById("loginPasswordInput").value;
+      const fullName = document.getElementById("registerNameInput").value.trim();
+
+      try {
+        showAuthLoginScreen();
+        if (isRegisterMode) {
+          await window.CloudSync.registerEmail(email, password, fullName);
+        } else {
+          await window.CloudSync.signInEmail(email, password);
+        }
+      } catch (err) {
+        showAuthLoginScreen(formatFirebaseAuthError(err));
+      }
+    }
+
+    async function handlePasswordReset() {
+      const email = document.getElementById("loginEmailInput").value.trim();
+      if (!email) {
+        showAuthLoginScreen("Enter your authorized email address above first, then click Forgot password.");
+        return;
+      }
+      try {
+        await window.CloudSync.sendPasswordReset(email);
+        showAuthLoginScreen("", `Password reset email sent to ${email}. Check your inbox.`);
+      } catch (err) {
+        showAuthLoginScreen(formatFirebaseAuthError(err));
+      }
+    }
+
+    async function recheckCurrentUserAuthorization() {
+      if (window.CloudSync && window.CloudSync.user) {
+        document.getElementById("authDeniedState").classList.add("hidden");
+        document.getElementById("authLoadingState").classList.remove("hidden");
+        await window.CloudSync.verifyAndStartSession(window.CloudSync.user);
+      }
+    }
+
+    async function handleSignOut() {
+      if (window.CloudSync) {
+        await window.CloudSync.signOutUser();
+      }
+      currentAuthProfile = null;
+      showAuthLoginScreen("", "You have been signed out.");
+    }
+
+    function formatFirebaseAuthError(err) {
+      const code = err && err.code ? err.code : "";
+      if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+        return "Invalid email or password. If this is your first time, click 'Activate Account' below to set your password.";
+      }
+      if (code === "auth/email-already-in-use") {
+        return "This email already has a password set. Switch to 'Sign In' or click 'Forgot password?'.";
+      }
+      if (code === "auth/popup-closed-by-user") {
+        return "Google Sign-In window was closed before completing.";
+      }
+      if (code === "auth/unauthorized-domain") {
+        return "Domain not authorized in Firebase Console. Add your GitHub Pages domain under Authentication > Settings > Authorized domains.";
+      }
+      return err.message || "Authentication failed.";
+    }
+
+    // ADMIN PANEL FUNCTIONS
+    function openAdminPanelModal() {
+      if (!currentAuthProfile || currentAuthProfile.role !== "admin") {
+        showToast("Admin privileges required.", "warning");
+        return;
+      }
+      renderAdminAuthorizedUsersList();
+      document.getElementById("adminPanelModal").classList.remove("hidden");
+    }
+
+    function closeAdminPanelModal() {
+      document.getElementById("adminPanelModal").classList.add("hidden");
+    }
+
+    function renderAdminAuthorizedUsersList() {
+      const listEl = document.getElementById("adminAuthorizedUsersList");
+      const countEl = document.getElementById("adminAuthorizedCount");
+      if (!listEl) return;
+      if (countEl) countEl.textContent = authorizedUsers.length;
+
+      if (authorizedUsers.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-500 py-4 text-center">Loading authorized accounts...</p>`;
+        return;
+      }
+
+      listEl.innerHTML = authorizedUsers.map(u => {
+        const isOwner = u.email === "corradojowie@gmail.com";
+        const isAdmin = u.role === "admin";
+        return `
+          <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-3 text-xs shadow-sm">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-extrabold text-slate-900 truncate">${escapeHtml(u.name || u.email)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${isAdmin ? 'bg-emerald-100 text-emerald-800' : 'bg-indigo-100 text-indigo-800'}">
+                  ${isAdmin ? 'Admin' : 'Member'}
+                </span>
+                ${isOwner ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Super Admin</span>' : ''}
+              </div>
+              <div class="text-slate-600 font-medium mt-0.5 truncate">${escapeHtml(u.email)} ${u.title ? `&bull; <span class="text-slate-400">${escapeHtml(u.title)}</span>` : ''}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${!isOwner ? `
+                <button type="button" onclick="toggleUserAdminRole('${escapeHtml(u.email)}', '${isAdmin ? 'member' : 'admin'}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 text-slate-700 hover:text-white font-bold text-[11px] transition">
+                  ${isAdmin ? 'Make Member' : 'Make Admin'}
+                </button>
+                <button type="button" onclick="removeAuthorizedUserFromAdmin('${escapeHtml(u.email)}')" class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white flex items-center justify-center transition" title="Revoke Access">
+                  <i class="fa-solid fa-trash text-[11px]"></i>
+                </button>
+              ` : '<span class="text-[11px] text-slate-400 font-semibold px-1.5">Protected</span>'}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function addAuthorizedUserFromAdmin(event) {
+      event.preventDefault();
+      const emailInp = document.getElementById("adminNewUserEmail");
+      const nameInp = document.getElementById("adminNewUserName");
+      const roleSel = document.getElementById("adminNewUserRole");
+      const titleInp = document.getElementById("adminNewUserTitle");
+
+      const email = emailInp.value.trim().toLowerCase();
+      const name = nameInp.value.trim();
+      const role = roleSel.value;
+      const title = titleInp.value.trim();
+
+      if (!email || !name) return;
+
+      try {
+        await window.CloudSync.addAuthorizedUser({ email, name, role, title });
+        emailInp.value = "";
+        nameInp.value = "";
+        titleInp.value = "";
+        showToast(`Authorized ${name} (${email})!`);
+      } catch (err) {
+        showToast("Failed to add authorized user: " + err.message, "warning");
+      }
+    }
+
+    async function toggleUserAdminRole(email, newRole) {
+      const existing = authorizedUsers.find(u => u.email === email);
+      if (!existing) return;
+      try {
+        await window.CloudSync.addAuthorizedUser({ ...existing, role: newRole });
+        showToast(`Updated ${email} role to ${newRole.toUpperCase()}.`);
+      } catch (err) {
+        showToast("Role update failed: " + err.message, "warning");
+      }
+    }
+
+    async function removeAuthorizedUserFromAdmin(email) {
+      try {
+        await window.CloudSync.removeAuthorizedUser(email);
+        showToast(`Revoked portal access for ${email}.`, "warning");
+      } catch (err) {
+        showToast(err.message, "warning");
+      }
+    }
+
+    function copyFirestoreRules() {
+      const rulesText = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthorizedUser() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && (
+          request.auth.token.email.lower() == "corradojowie@gmail.com"
+          || exists(/databases/$(database)/documents/artifacts/amplified-media-portal/public/data/authorized_users/$(request.auth.token.email.lower()))
+        );
+    }
+
+    function isPortalAdmin() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && (
+          request.auth.token.email.lower() == "corradojowie@gmail.com"
+          || get(/databases/$(database)/documents/artifacts/amplified-media-portal/public/data/authorized_users/$(request.auth.token.email.lower())).data.role == "admin"
+        );
+    }
+
+    match /artifacts/amplified-media-portal/public/data/authorized_users/{userEmail} {
+      allow read: if request.auth != null && (request.auth.token.email.lower() == userEmail || isAuthorizedUser());
+      allow write: if isPortalAdmin();
+    }
+
+    match /artifacts/amplified-media-portal/public/data/{document=**} {
+      allow read, write: if isAuthorizedUser();
+    }
+  }
+}`;
+      copyText(rulesText, "Copied Amplified Media Firestore Security Rules to clipboard!");
+    }
+
+    // POPULATE DROPDOWNS & SERVICES
+    function populateDropdownOptions() {
+      const filterService = document.getElementById("filterService");
+      if (filterService) {
+        AGENCY_SERVICES.forEach(svc => {
+          const opt = document.createElement("option");
+          opt.value = svc;
+          opt.textContent = svc;
+          filterService.appendChild(opt);
+        });
+      }
+
+      const servicesGrid = document.getElementById("formServicesGrid");
+      if (servicesGrid) {
+        servicesGrid.innerHTML = "";
+        AGENCY_SERVICES.forEach(svc => {
+          const label = document.createElement("label");
+          label.className = "flex items-start gap-2.5 p-2 rounded-lg bg-white border border-slate-200 hover:border-indigo-500 cursor-pointer text-xs font-medium text-slate-900 transition";
+          label.innerHTML = `
+            <input type="checkbox" name="agencyServices" value="${svc}" class="mt-0.5 rounded text-indigo-600 focus:ring-indigo-600" />
+            <span>${svc}</span>
+          `;
+          servicesGrid.appendChild(label);
+        });
+      }
+    }
+
+    function switchPage(pageName) {
+      ["overview", "directory", "pipeline", "deleted"].forEach(p => {
+        const section = document.getElementById(`page-${p}`);
+        const tab = document.getElementById(`tab-${p}`);
+        if (p === pageName) {
+          section.classList.remove("hidden");
+          tab.classList.add("active", "text-white", "font-semibold");
+          tab.classList.remove("text-slate-300", "font-medium");
+        } else {
+          section.classList.add("hidden");
+          tab.classList.remove("active", "text-white", "font-semibold");
+          tab.classList.add("text-slate-300", "font-medium");
+        }
+      });
+      renderAllViews();
+    }
+
+    function renderAllViews() {
+      document.getElementById("navItemCount").textContent = agencyItems.length;
+      document.getElementById("navDeletedCount").textContent = archivedItems.length;
+      renderOverviewPage();
+      applyDirectoryFilters();
+      renderPipelinePage();
+      renderDeletedPage();
+    }
+
+    function renderOverviewPage() {
+      document.getElementById("kpiTotalItems").textContent = agencyItems.length;
+      document.getElementById("kpiActiveItems").textContent = agencyItems.filter(i => i.status === "Active").length;
+      document.getElementById("kpiProductionItems").textContent = agencyItems.filter(i => i.status === "In Production").length;
+      document.getElementById("kpiLeadItems").textContent = agencyItems.filter(i => i.status === "Lead").length;
+
+      const chartContainer = document.getElementById("serviceBreakdownChart");
+      chartContainer.innerHTML = "";
+      const maxCount = Math.max(1, ...AGENCY_SERVICES.map(svc => agencyItems.filter(i => (i.services || []).includes(svc)).length));
+
+      AGENCY_SERVICES.forEach(svc => {
+        const count = agencyItems.filter(i => (i.services || []).includes(svc)).length;
+        const pct = Math.round((count / maxCount) * 100);
+        const row = document.createElement("div");
+        row.onclick = () => {
+          resetDirectoryFilters(false);
+          document.getElementById("filterService").value = svc;
+          switchPage("directory");
+        };
+        row.className = "group cursor-pointer p-2 rounded-lg hover:bg-slate-50 transition";
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-medium mb-1">
+            <span class="text-slate-900 group-hover:text-indigo-600 font-semibold transition">${svc}</span>
+            <span class="text-slate-600 font-bold">${count} ${count === 1 ? "record" : "records"}</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-indigo-600 to-violet-500 rounded-full transition-all duration-500" style="width: ${count === 0 ? 2 : pct}%"></div>
+          </div>
+        `;
+        chartContainer.appendChild(row);
+      });
+
+      const recentList = document.getElementById("recentItemsList");
+      recentList.innerHTML = "";
+      const spotlight = [...agencyItems].reverse().slice(0, 4);
+      if (spotlight.length === 0) {
+        recentList.innerHTML = `<p class="text-xs text-slate-400 italic">No agency records logged yet.</p>`;
+      } else {
+        spotlight.forEach(item => {
+          const badgeClass = item.status === "Active" ? "bg-indigo-100 text-indigo-800" : (item.status === "In Production" ? "bg-teal-100 text-teal-800" : "bg-amber-100 text-amber-800");
+          const div = document.createElement("div");
+          div.className = "p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-start justify-between gap-2";
+          div.innerHTML = `
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(item.name)}</p>
+              <p class="text-[11px] text-slate-500 mt-0.5 truncate">${escapeHtml(item.category)} &bull; ${escapeHtml(item.contactName)}</p>
+            </div>
+            <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeClass}">${escapeHtml(item.status)}</span>
+          `;
+          recentList.appendChild(div);
+        });
+      }
+    }
+
+    function filterDirectoryByStatus(status) {
+      resetDirectoryFilters(false);
+      document.getElementById("filterStatus").value = status;
+      switchPage("directory");
+    }
+
+    function getFilteredItems() {
+      const search = (document.getElementById("filterSearch").value || "").trim().toLowerCase();
+      const service = document.getElementById("filterService").value;
+      const category = document.getElementById("filterCategory").value;
+      const status = document.getElementById("filterStatus").value;
+
+      return agencyItems.filter(item => {
+        if (status !== "ALL" && item.status !== status) return false;
+        if (category !== "ALL" && item.category !== category) return false;
+        if (service !== "ALL" && !(item.services || []).includes(service)) return false;
+        if (search) {
+          const hay = [item.name, item.contactName, item.email, item.phone, item.budget, item.notes, ...(item.services || [])].join(" ").toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+    }
+
+    function applyDirectoryFilters() {
+      const filtered = getFilteredItems();
+      document.getElementById("directoryResultCount").textContent = `Showing ${filtered.length} of ${agencyItems.length} records`;
+      const emptyEl = document.getElementById("directoryEmptyState");
+      const cardsEl = document.getElementById("directoryCardsContainer");
+
+      if (filtered.length === 0) {
+        emptyEl.classList.remove("hidden");
+        cardsEl.classList.add("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      cardsEl.classList.remove("hidden");
+      cardsEl.innerHTML = "";
+
+      filtered.forEach(item => {
+        const badgeClass = item.status === "Active" ? "bg-indigo-100 text-indigo-800" : (item.status === "In Production" ? "bg-teal-100 text-teal-800" : (item.status === "Lead" ? "bg-amber-100 text-amber-800" : "bg-slate-200 text-slate-700"));
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl border border-slate-200 hover:border-indigo-500 shadow-sm p-5 flex flex-col justify-between transition";
+        card.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${badgeClass}">${escapeHtml(item.status)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-900 text-amber-300 text-[10px] font-bold">${escapeHtml(item.category)}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="openItemModal('${item.id}')" title="Edit" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-xs flex items-center justify-center transition">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <button onclick="archiveItem('${item.id}')" title="Archive" class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-600 text-xs flex items-center justify-center transition">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-display font-extrabold text-base text-slate-900 leading-snug">${escapeHtml(item.name)}</h3>
+              <p class="text-xs text-slate-600 mt-1">
+                <strong class="text-slate-900">${escapeHtml(item.contactName)}</strong>
+                ${item.budget ? ` &bull; <span class="font-bold text-indigo-600">${escapeHtml(item.budget)}</span>` : ''}
+              </p>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs">
+              <div class="truncate text-indigo-600 font-medium"><i class="fa-solid fa-envelope mr-1"></i> ${escapeHtml(item.email)}</div>
+              ${item.phone ? `<div class="text-slate-700 font-semibold"><i class="fa-solid fa-phone text-indigo-500 mr-1"></i> ${escapeHtml(item.phone)}</div>` : ''}
+            </div>
+
+            <div class="flex flex-wrap gap-1">
+              ${(item.services || []).map(svc => `<span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-900 text-[10px] font-semibold border border-indigo-100">${escapeHtml(svc)}</span>`).join("")}
+            </div>
+
+            ${item.notes ? `<p class="text-[11px] text-slate-500 italic border-t border-slate-100 pt-2">"${escapeHtml(item.notes)}"</p>` : ''}
+
+            <div class="text-[10px] text-slate-400 pt-1">
+              Updated by <strong class="text-slate-600">${escapeHtml(item.updatedBy || 'Jowie Corrado')}</strong> &bull; ${escapeHtml(item.updatedAt || '')}
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 mt-4 border-t border-slate-100">
+            <button onclick="openCommentThreadModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-800 text-xs font-bold transition flex items-center gap-1">
+              <i class="fa-solid fa-comments text-indigo-500"></i> Updates (${(item.comments || []).length})
+            </button>
+            <button onclick="copyText('${escapeHtml(item.name)} | ${escapeHtml(item.contactName)} (${escapeHtml(item.email)})', 'Contact copied!')" class="text-xs font-bold text-indigo-600 hover:underline">
+              <i class="fa-regular fa-copy"></i> Copy Info
+            </button>
+          </div>
+        `;
+        cardsEl.appendChild(card);
+      });
+    }
+
+    function resetDirectoryFilters(shouldRender = true) {
+      document.getElementById("filterSearch").value = "";
+      document.getElementById("filterService").value = "ALL";
+      document.getElementById("filterCategory").value = "ALL";
+      document.getElementById("filterStatus").value = "ALL";
+      if (shouldRender) applyDirectoryFilters();
+    }
+
+    function renderPipelinePage() {
+      const cols = {
+        "Lead": document.getElementById("pipeCol-Lead"),
+        "In Production": document.getElementById("pipeCol-InProduction"),
+        "Active": document.getElementById("pipeCol-Active"),
+        "Completed": document.getElementById("pipeCol-Completed")
+      };
+      Object.values(cols).forEach(el => { if (el) el.innerHTML = ""; });
+
+      document.getElementById("pipeCount-Lead").textContent = agencyItems.filter(i => i.status === "Lead").length;
+      document.getElementById("pipeCount-InProduction").textContent = agencyItems.filter(i => i.status === "In Production").length;
+      document.getElementById("pipeCount-Active").textContent = agencyItems.filter(i => i.status === "Active").length;
+      document.getElementById("pipeCount-Completed").textContent = agencyItems.filter(i => i.status === "Completed").length;
+
+      agencyItems.forEach(item => {
+        const target = cols[item.status] || cols["Lead"];
+        const card = document.createElement("div");
+        card.className = "p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-indigo-400 transition space-y-2";
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <span class="px-2 py-0.5 rounded bg-slate-900 text-amber-300 text-[10px] font-bold">${escapeHtml(item.category)}</span>
+            <button onclick="openItemModal('${item.id}')" class="text-slate-400 hover:text-indigo-600 text-xs"><i class="fa-solid fa-pen"></i></button>
+          </div>
+          <h4 class="font-display font-bold text-xs text-slate-900">${escapeHtml(item.name)}</h4>
+          <p class="text-[11px] text-slate-500">${escapeHtml(item.contactName)}${item.budget ? ` &bull; ${escapeHtml(item.budget)}` : ''}</p>
+        `;
+        target.appendChild(card);
+      });
+    }
+
+    function renderDeletedPage() {
+      const container = document.getElementById("deletedCardsContainer");
+      const emptyEl = document.getElementById("deletedEmptyState");
+      const query = (document.getElementById("deletedSearchInput").value || "").trim().toLowerCase();
+
+      const filtered = archivedItems.filter(item => {
+        if (!query) return true;
+        return [item.name, item.contactName, item.deletedBy].join(" ").toLowerCase().includes(query);
+      });
+
+      container.innerHTML = "";
+      if (filtered.length === 0) {
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+      emptyEl.classList.add("hidden");
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "p-4 rounded-2xl border border-rose-200 bg-rose-50/40 flex items-center justify-between gap-3";
+        card.innerHTML = `
+          <div>
+            <h3 class="font-display font-extrabold text-sm text-slate-900">${escapeHtml(item.name)}</h3>
+            <p class="text-xs text-slate-600">${escapeHtml(item.contactName)} &bull; Archived by <strong>${escapeHtml(item.deletedBy || 'Admin')}</strong> (${escapeHtml(item.deletedAt || '')})</p>
+          </div>
+          <button onclick="restoreArchivedItem('${item.id}')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition shrink-0">
+            <i class="fa-solid fa-rotate-left text-amber-400 mr-1"></i> Restore
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // ADD / EDIT MODAL
+    function openItemModal(itemId = null) {
+      const form = document.getElementById("itemForm");
+      form.reset();
+
+      if (itemId) {
+        const item = agencyItems.find(i => i.id === itemId);
+        if (!item) return;
+        document.getElementById("modalTitle").textContent = "Edit Record";
+        document.getElementById("itemId").value = item.id;
+        document.getElementById("formName").value = item.name || "";
+        document.getElementById("formStatus").value = item.status || "Active";
+        document.getElementById("formCategory").value = item.category || "Client Account";
+        document.getElementById("formContactName").value = item.contactName || "";
+        document.getElementById("formBudget").value = item.budget || "";
+        document.getElementById("formEmail").value = item.email || "";
+        document.getElementById("formPhone").value = item.phone || "";
+        document.getElementById("formNotes").value = item.notes || "";
+
+        document.querySelectorAll('input[name="agencyServices"]').forEach(cb => {
+          cb.checked = (item.services || []).includes(cb.value);
+        });
+      } else {
+        document.getElementById("modalTitle").textContent = "Add Client / Campaign / Partner";
+        document.getElementById("itemId").value = "";
+        document.querySelectorAll('input[name="agencyServices"]').forEach(cb => {
+          cb.checked = false;
+        });
+      }
+
+      document.getElementById("itemModal").classList.remove("hidden");
+    }
+
+    function closeItemModal() {
+      document.getElementById("itemModal").classList.add("hidden");
+    }
+
+    async function saveItemForm(event) {
+      event.preventDefault();
+      const checkedServices = Array.from(document.querySelectorAll('input[name="agencyServices"]:checked')).map(cb => cb.value);
+      if (checkedServices.length === 0) {
+        showToast("Please select at least one marketing service.", "warning");
+        return;
+      }
+
+      const actorName = currentAuthProfile ? currentAuthProfile.name : "Jowie Corrado";
+      const now = formatAuditTimestamp();
+      const existingId = document.getElementById("itemId").value;
+      const existingRecord = existingId ? agencyItems.find(i => i.id === existingId) : null;
+
+      const itemObj = {
+        id: existingId || `amp-${Date.now()}`,
+        name: document.getElementById("formName").value.trim(),
+        status: document.getElementById("formStatus").value,
+        category: document.getElementById("formCategory").value,
+        contactName: document.getElementById("formContactName").value.trim(),
+        budget: document.getElementById("formBudget").value.trim(),
+        email: document.getElementById("formEmail").value.trim(),
+        phone: document.getElementById("formPhone").value.trim(),
+        services: checkedServices,
+        notes: document.getElementById("formNotes").value.trim(),
+        createdBy: existingRecord ? existingRecord.createdBy : actorName,
+        createdAt: existingRecord ? existingRecord.createdAt : now,
+        updatedBy: actorName,
+        updatedAt: now,
+        comments: existingRecord ? (existingRecord.comments || []) : []
+      };
+
+      await window.CloudSync.saveItem(itemObj);
+      closeItemModal();
+      showToast(`Saved ${itemObj.name}!`);
+    }
+
+    async function archiveItem(itemId) {
+      const item = agencyItems.find(i => i.id === itemId);
+      if (!item) return;
+      const actorName = currentAuthProfile ? currentAuthProfile.name : "Jowie Corrado";
+      const archived = {
+        ...item,
+        deletedBy: actorName,
+        deletedAt: formatAuditTimestamp()
+      };
+      await window.CloudSync.saveArchivedItem(archived);
+      await window.CloudSync.removeItem(itemId);
+      showToast(`Moved ${item.name} to Archive.`, "warning");
+    }
+
+    async function restoreArchivedItem(itemId) {
+      const item = archivedItems.find(i => i.id === itemId);
+      if (!item) return;
+      const actorName = currentAuthProfile ? currentAuthProfile.name : "Jowie Corrado";
+      const restored = { ...item, updatedBy: actorName, updatedAt: formatAuditTimestamp() };
+      delete restored.deletedBy;
+      delete restored.deletedAt;
+      await window.CloudSync.saveItem(restored);
+      await window.CloudSync.removeArchivedItem(itemId);
+      showToast(`Restored ${restored.name}!`);
+    }
+
+    // COMMENTS
+    function openCommentThreadModal(itemId) {
+      const item = agencyItems.find(i => i.id === itemId);
+      if (!item) return;
+      document.getElementById("commentThreadItemId").value = item.id;
+      document.getElementById("commentModalTitle").textContent = `${item.name} — Updates`;
+      document.getElementById("commentModalAuditMeta").textContent = `Created by ${item.createdBy || 'Jowie Corrado'} (${item.createdAt || ''})`;
+      renderCommentThreadFeed(item);
+      document.getElementById("commentThreadModal").classList.remove("hidden");
+    }
+
+    function closeCommentThreadModal() {
+      document.getElementById("commentThreadModal").classList.add("hidden");
+    }
+
+    function renderCommentThreadFeed(item) {
+      const listEl = document.getElementById("commentThreadList");
+      const comments = item.comments || [];
+      if (comments.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No updates logged yet.</p>`;
+        return;
+      }
+      listEl.innerHTML = comments.map(c => `
+        <div class="p-2.5 rounded-lg bg-white border border-slate-200 text-xs space-y-0.5">
+          <div class="flex items-center justify-between">
+            <strong class="text-slate-900">${escapeHtml(c.author)}</strong>
+            <span class="text-[10px] text-slate-400">${escapeHtml(c.timestamp)}</span>
+          </div>
+          <p class="text-slate-700">${escapeHtml(c.text)}</p>
+        </div>
+      `).join("");
+    }
+
+    async function submitThreadComment(event) {
+      event.preventDefault();
+      const itemId = document.getElementById("commentThreadItemId").value;
+      const text = document.getElementById("threadCommentInput").value.trim();
+      if (!text) return;
+
+      const item = agencyItems.find(i => i.id === itemId);
+      if (!item) return;
+
+      const actorName = currentAuthProfile ? currentAuthProfile.name : "Jowie Corrado";
+      const now = formatAuditTimestamp();
+      const updated = {
+        ...item,
+        updatedBy: actorName,
+        updatedAt: now,
+        comments: [...(item.comments || []), { id: `c-${Date.now()}`, author: actorName, text, timestamp: now }]
+      };
+
+      await window.CloudSync.saveItem(updated);
+      document.getElementById("threadCommentInput").value = "";
+      renderCommentThreadFeed(updated);
+      showToast("Update posted!");
+    }
+
+    // EXPORTS & HELPERS
+    function copyAgencyStatusBrief() {
+      const brief =
+        `AMPLIFIED MEDIA — OPERATIONS STATUS BRIEF\n` +
+        `--------------------------------------------------\n` +
+        `• Active Retainers / Live Campaigns: ${agencyItems.filter(i => i.status === "Active").length}\n` +
+        `• In Production / Onboarding: ${agencyItems.filter(i => i.status === "In Production").length}\n` +
+        `• Pipeline Leads / Proposals: ${agencyItems.filter(i => i.status === "Lead").length}\n` +
+        `• Total Agency Records: ${agencyItems.length}\n`;
+      copyText(brief, "Team Status Brief copied to clipboard!");
+    }
+
+    function exportFilteredCSV() {
+      const list = getFilteredItems();
+      if (list.length === 0) {
+        showToast("No records to export.", "warning");
+        return;
+      }
+      const headers = ["Status", "Type", "Name", "Contact", "Email", "Phone", "Budget", "Services", "Notes"];
+      const rows = list.map(i => [i.status, i.category, i.name, i.contactName, i.email, i.phone, i.budget, (i.services || []).join("; "), i.notes || ""].map(c => `"${String(c || "").replace(/"/g, '""')}"`).join(","));
+      const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Amplified_Media_Records_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${list.length} records to CSV!`);
+    }
+
+    function exportDataJSON() {
+      const payload = {
+        exportedAt: formatAuditTimestamp(),
+        exportedBy: currentAuthProfile ? currentAuthProfile.name : "Jowie Corrado",
+        agencyItems,
+        archivedItems
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Amplified_Media_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Downloaded JSON backup!");
+    }
+
+    function formatAuditTimestamp() {
+      return new Date().toLocaleString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit"
+      });
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopyText(text, successMsg));
+      } else {
+        fallbackCopyText(text, successMsg);
+      }
+    }
+
+    function fallbackCopyText(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg, type = "success") {
+      const toast = document.getElementById("toastNotification");
+      const icon = document.getElementById("toastIcon");
+      const text = document.getElementById("toastMessage");
+      text.textContent = msg;
+      icon.className = type === "warning" ? "fa-solid fa-triangle-exclamation text-amber-400" : "fa-solid fa-circle-check text-emerald-400";
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
