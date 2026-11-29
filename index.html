@@ -408,9 +408,9 @@
         <div>
           <h2 class="font-display text-lg font-bold text-white flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-[#FF9D00]"></span>
-            Amplified Media — Official Package Pricing &amp; Deliverable Checklists
+            Amplified Media — Standardized Offers &amp; Deliverable Checklists
           </h2>
-          <p class="text-xs text-zinc-400">Official One-Time Build &amp; Monthly Recurring rates synced directly with Client Success Manager &amp; Invoices.</p>
+          <p class="text-xs text-zinc-400">Standardized scope, timelines &amp; revision allowances synced with Client Success Manager &amp; Funnel Designers.</p>
         </div>
         <div id="packagesMatrixGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4"></div>
       </div>
@@ -514,6 +514,10 @@
               Card Deck View
             </button>
           </div>
+          <button onclick="openPersonalTrackerModal('csm')" class="px-3.5 py-2.5 rounded-xl bg-[#48CAED]/15 hover:bg-[#48CAED]/25 text-[#48CAED] border border-[#48CAED]/40 text-xs font-bold flex items-center gap-1.5 transition">
+            <span>✦ My Productivity Space</span>
+            <span id="csmPersonalBadge" class="px-1.5 py-0.2 rounded-full bg-[#48CAED]/20 text-[#48CAED] text-[10px]">0</span>
+          </button>
           <button onclick="openBulkAddModal()" class="px-3.5 py-2.5 rounded-xl bg-[#1E1E22] hover:bg-[#27272D] text-zinc-200 border border-[#262629] text-xs font-semibold transition">
             + Bulk Add Rows
           </button>
@@ -592,7 +596,7 @@
                 <th class="py-3.5 px-3 min-w-[130px]">5. Phone</th>
                 <th class="py-3.5 px-3 min-w-[195px]">6. Site Address</th>
                 <th class="py-3.5 px-3 min-w-[145px]">7. Website</th>
-                <th class="py-3.5 px-3 min-w-[185px]">8. Tier &amp; Price ($)</th>
+                <th class="py-3.5 px-3 min-w-[175px]">8. Package Tier</th>
                 <th class="py-3.5 px-3 min-w-[185px]">9. Status &amp; Handoff</th>
                 <th class="py-3.5 px-3 min-w-[165px]">10. Client Profile PDF</th>
                 <th class="py-3.5 px-3 min-w-[160px]">11. CSM Comments</th>
@@ -638,13 +642,17 @@
               Table View
             </button>
           </div>
+          <button onclick="openPersonalTrackerModal('designer')" class="px-3.5 py-2.5 rounded-xl bg-[#48CAED]/15 hover:bg-[#48CAED]/25 text-[#48CAED] border border-[#48CAED]/40 text-xs font-bold flex items-center gap-1.5 transition">
+            <span>✦ My Productivity Space</span>
+            <span id="fdPersonalBadge" class="px-1.5 py-0.2 rounded-full bg-[#48CAED]/20 text-[#48CAED] text-[10px]">0</span>
+          </button>
           <button id="fdResetBoardBtn" onclick="confirmResetActiveBoards()" class="hidden px-3.5 py-2.5 rounded-xl bg-[#F73C5C]/15 hover:bg-[#F73C5C]/25 text-[#F73C5C] border border-[#F73C5C]/35 text-xs font-bold transition">
             Empty / Reset Board Data
           </button>
           <button onclick="openRosterModal()" class="px-4 py-2.5 rounded-xl bg-[#1E1E22] hover:bg-[#27272D] text-[#48CAED] border border-[#48CAED]/35 text-xs sm:text-sm font-semibold transition">
             Manage / Rename Designers
           </button>
-          <button onclick="openAssignModal()" class="px-4 py-2.5 rounded-xl bg-[#FF9D00] hover:bg-[#ffb033] text-[#0D0D0D] text-xs sm:text-sm font-bold shadow-lg shadow-[#FF9D00]/20 transition">
+          <button onclick="openAssignModal()" class="px-4 py-2.5 rounded-xl bg-[#FF9D00] hover:bg-[#ffb033] text-[#0D0D0D] text-xs sm:text-sm font-bold shadow-lg shadow-[#FF9D0D]/20 transition">
             + Assign Funnel Design Task
           </button>
         </div>
@@ -1095,18 +1103,18 @@
           <div>
             <label class="block text-xs font-semibold text-zinc-300 mb-1">Package Tier *</label>
             <select id="assignPackageTier" onchange="updateAssignChecklistPreview()" required class="w-full bg-[#0D0D0D] border border-[#262629] focus:border-[#FF9D00] rounded-xl px-3 py-2 text-sm text-white outline-none">
-              <option value="tier1">Tier 1 — Starter Funnel ($1,250.00)</option>
-              <option value="tier2">Tier 2 — Growth System ($1,750.00)</option>
-              <option value="tier3">Tier 3 — Full Scale Architecture ($2,250.00)</option>
-              <option value="addon">Monthly Maintenance Retainer ($300.00 / mo)</option>
-              <option value="ads">Paid Ads Management Add-On ($500.00 / mo)</option>
+              <option value="tier1">Tier 1 — Starter Funnel</option>
+              <option value="tier2">Tier 2 — Growth System</option>
+              <option value="tier3">Tier 3 — Full Scale Architecture</option>
+              <option value="addon">Monthly Maintenance Retainer</option>
+              <option value="ads">Paid Ads Management (Add-On)</option>
             </select>
           </div>
         </div>
 
         <div id="assignAddonWrapper" class="flex items-center justify-between bg-[#0D0D0D] border border-[#262629] rounded-xl p-3">
           <div>
-            <p class="text-xs font-semibold text-white">Include Monthly Maintenance Retainer ($300/mo)</p>
+            <p class="text-xs font-semibold text-white">Include Monthly Maintenance Retainer</p>
             <p class="text-[11px] text-zinc-400">Appends monthly uptime, calendar sync &amp; 3-hr update tasks</p>
           </div>
           <input id="assignIncludeAddon" onchange="updateAssignChecklistPreview()" type="checkbox" class="w-4 h-4 accent-[#FF9D00] rounded cursor-pointer" />
@@ -1279,6 +1287,110 @@
         <span class="text-zinc-400">Don't see your name?</span>
         <button type="button" onclick="closeModal('operatorModal'); openRosterModal();" class="text-[#48CAED] font-semibold hover:underline">
           + Add / Rename Team Member in Roster
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL: PERSONAL PRODUCTIVITY SPACE (URGENT / PRIORITY / ON STANDBY) -->
+  <!-- =================================================================== -->
+  <div id="personalTrackerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="bg-[#161618] border border-[#48CAED]/45 rounded-2xl max-w-5xl w-full p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#262629] pb-3.5">
+        <div>
+          <span id="personalTrackerRoleBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#48CAED]/15 text-[#48CAED] border border-[#48CAED]/35 mb-1">
+            Personal Productivity Space
+          </span>
+          <h3 class="font-display text-lg sm:text-xl font-extrabold text-white">Personal Productivity Tracker &amp; Scratchpad</h3>
+          <p class="text-xs text-zinc-400 mt-0.5">Select or create your personal workspace to organize Urgent, Priority, and On Standby tasks plus private daily notes.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="personalSpaceOwnerSelect" onchange="onPersonalSpaceOwnerChange(this.value)" class="bg-[#0D0D0D] border border-[#FF9D00]/45 focus:border-[#FF9D00] rounded-xl px-3 py-2 text-xs font-bold text-[#FF9D00] outline-none"></select>
+          <button type="button" onclick="toggleNewPersonalSpaceForm()" class="px-3 py-2 rounded-xl bg-[#1E1E22] hover:bg-[#27272D] text-[#48CAED] border border-[#48CAED]/35 text-xs font-bold transition">
+            + Create New Space
+          </button>
+          <button type="button" onclick="closeModal('personalTrackerModal')" class="text-zinc-400 hover:text-white p-1.5">✕</button>
+        </div>
+      </div>
+
+      <!-- Inline Create New Personal Space Form -->
+      <form id="newPersonalSpaceForm" onsubmit="createNewPersonalSpace(event)" class="hidden p-3.5 rounded-xl bg-[#0D0D0D] border border-[#48CAED]/40 flex flex-col sm:flex-row items-center gap-2.5">
+        <input id="newPersonalSpaceNameInput" type="text" required placeholder="Enter your name (e.g. CSM 3, Maya Lin, FD7)..." class="flex-1 w-full bg-[#161618] border border-[#262629] focus:border-[#48CAED] rounded-xl px-3 py-2 text-xs text-white outline-none" />
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <button type="button" onclick="toggleNewPersonalSpaceForm(false)" class="px-3 py-2 rounded-xl bg-[#1E1E22] text-zinc-400 text-xs font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#48CAED] hover:bg-[#66d4f2] text-[#0D0D0D] text-xs font-extrabold">Create Space</button>
+        </div>
+      </form>
+
+      <!-- Add Task Bar -->
+      <form onsubmit="addPersonalTask(event)" class="p-3.5 rounded-xl bg-[#0D0D0D] border border-[#262629] grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <input id="personalTaskInput" type="text" required placeholder="Write down an action item, follow-up, or deliverable..." class="sm:col-span-6 bg-[#161618] border border-[#262629] focus:border-[#FF9D00] rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder-zinc-500 outline-none" />
+        <select id="personalTaskLaneSelect" class="sm:col-span-3 bg-[#161618] border border-[#262629] focus:border-[#48CAED] rounded-xl px-3 py-2 text-xs font-bold text-white outline-none">
+          <option value="urgent">🔥 Urgent (Do Now)</option>
+          <option value="priority" selected>⚡ Priority (Next Up)</option>
+          <option value="standby">⏳ On Standby (Can Wait)</option>
+        </select>
+        <input id="personalTaskDueInput" type="text" placeholder="Note / Due (e.g. Today 3PM)" class="sm:col-span-2 bg-[#161618] border border-[#262629] focus:border-[#48CAED] rounded-xl px-3 py-2 text-xs text-zinc-200 placeholder-zinc-500 outline-none" />
+        <button type="submit" class="sm:col-span-1 py-2 px-3 rounded-xl bg-[#FF9D00] hover:bg-[#ffb033] text-[#0D0D0D] text-xs font-extrabold transition">
+          + Add
+        </button>
+      </form>
+
+      <!-- 3-Column Productivity Lanes: Urgent | Priority | On Standby -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Lane 1: Urgent -->
+        <div class="rounded-2xl bg-[#0D0D0D] border border-[#F73C5C]/40 p-4 flex flex-col space-y-3">
+          <div class="flex items-center justify-between border-b border-[#262629] pb-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F73C5C]"></span>
+              <h4 class="font-display text-sm font-extrabold text-[#F73C5C] uppercase tracking-wider">Urgent</h4>
+            </div>
+            <span id="personalUrgentCount" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#F73C5C]/15 text-[#F73C5C]">0</span>
+          </div>
+          <div id="personalUrgentList" class="space-y-2 min-h-[150px] max-h-[280px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Lane 2: Priority -->
+        <div class="rounded-2xl bg-[#0D0D0D] border border-[#FF9D00]/40 p-4 flex flex-col space-y-3">
+          <div class="flex items-center justify-between border-b border-[#262629] pb-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#FF9D00]"></span>
+              <h4 class="font-display text-sm font-extrabold text-[#FF9D00] uppercase tracking-wider">Priority</h4>
+            </div>
+            <span id="personalPriorityCount" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#FF9D00]/15 text-[#FF9D00]">0</span>
+          </div>
+          <div id="personalPriorityList" class="space-y-2 min-h-[150px] max-h-[280px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Lane 3: On Standby -->
+        <div class="rounded-2xl bg-[#0D0D0D] border border-[#48CAED]/40 p-4 flex flex-col space-y-3">
+          <div class="flex items-center justify-between border-b border-[#262629] pb-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#48CAED]"></span>
+              <h4 class="font-display text-sm font-extrabold text-[#48CAED] uppercase tracking-wider">On Standby</h4>
+            </div>
+            <span id="personalStandbyCount" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#48CAED]/15 text-[#48CAED]">0</span>
+          </div>
+          <div id="personalStandbyList" class="space-y-2 min-h-[150px] max-h-[280px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- Personal Brain-Dump & Freeform Scratchpad -->
+      <div class="rounded-2xl bg-[#0D0D0D] border border-[#262629] p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-extrabold uppercase tracking-wider text-zinc-300">Personal Brain-Dump &amp; Quick Notes Scratchpad</label>
+          <span id="personalScratchpadSavedTag" class="text-[11px] text-[#48CAED] font-semibold">Auto-saved to your personal space</span>
+        </div>
+        <textarea id="personalScratchpadArea" rows="3" oninput="savePersonalScratchpad(this.value)" placeholder="Write anything down here — call scripts, Loom links, design ideas, reminders, or personal checklists..." class="w-full bg-[#161618] border border-[#262629] focus:border-[#48CAED] rounded-xl p-3 text-xs sm:text-sm text-zinc-200 placeholder-zinc-600 outline-none"></textarea>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#262629] text-xs">
+        <button type="button" onclick="clearCompletedPersonalTasks()" class="text-[#48CAED] hover:underline font-semibold">
+          Clear Completed Tasks in This Space
+        </button>
+        <button type="button" onclick="closeModal('personalTrackerModal')" class="px-5 py-2 rounded-xl bg-[#FF9D00] text-[#0D0D0D] font-extrabold">
+          Done
         </button>
       </div>
     </div>
@@ -1497,6 +1609,75 @@
 
     const BOOTSTRAP_ADMIN_EMAIL = "corradojowie@gmail.com";
 
+    const US_STATES = [
+      { code: 'AL', name: 'Alabama' }, { code: 'AK', name: 'Alaska' }, { code: 'AZ', name: 'Arizona' },
+      { code: 'AR', name: 'Arkansas' }, { code: 'CA', name: 'California' }, { code: 'CO', name: 'Colorado' },
+      { code: 'CT', name: 'Connecticut' }, { code: 'DE', name: 'Delaware' }, { code: 'FL', name: 'Florida' },
+      { code: 'GA', name: 'Georgia' }, { code: 'HI', name: 'Hawaii' }, { code: 'ID', name: 'Idaho' },
+      { code: 'IL', name: 'Illinois' }, { code: 'IN', name: 'Indiana' }, { code: 'IA', name: 'Iowa' },
+      { code: 'KS', name: 'Kansas' }, { code: 'KY', name: 'Kentucky' }, { code: 'LA', name: 'Louisiana' },
+      { code: 'ME', name: 'Maine' }, { code: 'MD', name: 'Maryland' }, { code: 'MA', name: 'Massachusetts' },
+      { code: 'MI', name: 'Michigan' }, { code: 'MN', name: 'Minnesota' }, { code: 'MS', name: 'Mississippi' },
+      { code: 'MO', name: 'Missouri' }, { code: 'MT', name: 'Montana' }, { code: 'NE', name: 'Nebraska' },
+      { code: 'NV', name: 'Nevada' }, { code: 'NH', name: 'New Hampshire' }, { code: 'NJ', name: 'New Jersey' },
+      { code: 'NM', name: 'New Mexico' }, { code: 'NY', name: 'New York' }, { code: 'NC', name: 'North Carolina' },
+      { code: 'ND', name: 'North Dakota' }, { code: 'OH', name: 'Ohio' }, { code: 'OK', name: 'Oklahoma' },
+      { code: 'OR', name: 'Oregon' }, { code: 'PA', name: 'Pennsylvania' }, { code: 'RI', name: 'Rhode Island' },
+      { code: 'SC', name: 'South Carolina' }, { code: 'SD', name: 'South Dakota' }, { code: 'TN', name: 'Tennessee' },
+      { code: 'TX', name: 'Texas' }, { code: 'UT', name: 'Utah' }, { code: 'VT', name: 'Vermont' },
+      { code: 'VA', name: 'Virginia' }, { code: 'WA', name: 'Washington' }, { code: 'WV', name: 'West Virginia' },
+      { code: 'WI', name: 'Wisconsin' }, { code: 'WY', name: 'Wyoming' }
+    ];
+
+    const LEAD_STATUSES = [
+      'Under Campaign',
+      'Emailed',
+      'Called',
+      'Discovery Call',
+      'Under Engagement',
+      'Closed - Won',
+      'Closed - Lost'
+    ];
+
+    const APPROVAL_STATUSES = [
+      'Under Review',
+      'Needs Revision',
+      'Approved by Client',
+      'Rejected by Client'
+    ];
+
+    const STORAGE_KEY = 'amplified_media_ops_portal_prod_v2';
+    const OPERATOR_SESSION_KEY = 'amplified_media_active_operator_v2';
+
+    var currentAuthProfile = null;
+    var activeOperator = null;
+    var appState = null;
+
+    function getCleanInitialState() {
+      return {
+        designers: [
+          { id: 'owner-1', name: 'Jowie Corrado', role: 'Admin & Owner', memberType: 'admin' },
+          { id: 'csm-1', name: 'CSM 1', role: 'Client Success Manager', memberType: 'csm' },
+          { id: 'csm-2', name: 'CSM 2', role: 'Client Success Manager', memberType: 'csm' },
+          { id: 'fd-1', name: 'FD1', role: 'Lead Funnel Architect', memberType: 'designer' },
+          { id: 'fd-2', name: 'FD2', role: 'Conversion Designer', memberType: 'designer' },
+          { id: 'fd-3', name: 'FD3', role: 'Automation & CRM Specialist', memberType: 'designer' },
+          { id: 'fd-4', name: 'FD4', role: 'Landing Page Designer', memberType: 'designer' },
+          { id: 'fd-5', name: 'FD5', role: 'CRO & Split-Test Specialist', memberType: 'designer' },
+          { id: 'fd-6', name: 'FD6', role: 'Funnel Builder', memberType: 'designer' }
+        ],
+        leads: [],
+        invoices: [],
+        projects: [],
+        approvals: [],
+        archivedLeads: [],
+        archivedProjects: [],
+        historyLog: [],
+        teamTodos: [],
+        personalSpaces: {}
+      };
+    }
+
     const ALL_PORTAL_TABS = [
       { id: 'overview', label: 'Overview & Packages' },
       { id: 'invoices', label: 'Invoices & Recurring Revenue' },
@@ -1597,71 +1778,25 @@
       return '$' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    const US_STATES = [
-      { code: 'AL', name: 'Alabama' }, { code: 'AK', name: 'Alaska' }, { code: 'AZ', name: 'Arizona' },
-      { code: 'AR', name: 'Arkansas' }, { code: 'CA', name: 'California' }, { code: 'CO', name: 'Colorado' },
-      { code: 'CT', name: 'Connecticut' }, { code: 'DE', name: 'Delaware' }, { code: 'FL', name: 'Florida' },
-      { code: 'GA', name: 'Georgia' }, { code: 'HI', name: 'Hawaii' }, { code: 'ID', name: 'Idaho' },
-      { code: 'IL', name: 'Illinois' }, { code: 'IN', name: 'Indiana' }, { code: 'IA', name: 'Iowa' },
-      { code: 'KS', name: 'Kansas' }, { code: 'KY', name: 'Kentucky' }, { code: 'LA', name: 'Louisiana' },
-      { code: 'ME', name: 'Maine' }, { code: 'MD', name: 'Maryland' }, { code: 'MA', name: 'Massachusetts' },
-      { code: 'MI', name: 'Michigan' }, { code: 'MN', name: 'Minnesota' }, { code: 'MS', name: 'Mississippi' },
-      { code: 'MO', name: 'Missouri' }, { code: 'MT', name: 'Montana' }, { code: 'NE', name: 'Nebraska' },
-      { code: 'NV', name: 'Nevada' }, { code: 'NH', name: 'New Hampshire' }, { code: 'NJ', name: 'New Jersey' },
-      { code: 'NM', name: 'New Mexico' }, { code: 'NY', name: 'New York' }, { code: 'NC', name: 'North Carolina' },
-      { code: 'ND', name: 'North Dakota' }, { code: 'OH', name: 'Ohio' }, { code: 'OK', name: 'Oklahoma' },
-      { code: 'OR', name: 'Oregon' }, { code: 'PA', name: 'Pennsylvania' }, { code: 'RI', name: 'Rhode Island' },
-      { code: 'SC', name: 'South Carolina' }, { code: 'SD', name: 'South Dakota' }, { code: 'TN', name: 'Tennessee' },
-      { code: 'TX', name: 'Texas' }, { code: 'UT', name: 'Utah' }, { code: 'VT', name: 'Vermont' },
-      { code: 'VA', name: 'Virginia' }, { code: 'WA', name: 'Washington' }, { code: 'WV', name: 'West Virginia' },
-      { code: 'WI', name: 'Wisconsin' }, { code: 'WY', name: 'Wyoming' }
-    ];
-
-    const LEAD_STATUSES = [
-      'Under Campaign',
-      'Emailed',
-      'Called',
-      'Discovery Call',
-      'Under Engagement',
-      'Closed - Won',
-      'Closed - Lost'
-    ];
-
-    const APPROVAL_STATUSES = [
-      'Under Review',
-      'Needs Revision',
-      'Approved by Client',
-      'Rejected by Client'
-    ];
-
-    const STORAGE_KEY = 'amplified_media_ops_portal_prod_v1';
-    const OPERATOR_SESSION_KEY = 'amplified_media_active_operator_v1';
-
-    function getCleanInitialState() {
-      return {
-        designers: [
-          { id: 'owner-1', name: 'Jowie Corrado', role: 'Admin & Owner', memberType: 'admin' },
-          { id: 'csm-1', name: 'CSM 1', role: 'Client Success Manager', memberType: 'csm' },
-          { id: 'csm-2', name: 'CSM 2', role: 'Client Success Manager', memberType: 'csm' },
-          { id: 'fd-1', name: 'FD1', role: 'Lead Funnel Architect', memberType: 'designer' },
-          { id: 'fd-2', name: 'FD2', role: 'Conversion Designer', memberType: 'designer' },
-          { id: 'fd-3', name: 'FD3', role: 'Automation & CRM Specialist', memberType: 'designer' },
-          { id: 'fd-4', name: 'FD4', role: 'Landing Page Designer', memberType: 'designer' },
-          { id: 'fd-5', name: 'FD5', role: 'CRO & Split-Test Specialist', memberType: 'designer' },
-          { id: 'fd-6', name: 'FD6', role: 'Funnel Builder', memberType: 'designer' }
-        ],
-        leads: [],
-        invoices: [],
-        projects: [],
-        approvals: [],
-        archivedLeads: [],
-        archivedProjects: [],
-        historyLog: [],
-        teamTodos: []
-      };
+    function getOrdinalSuffix(n) {
+      const num = Number(n) || 1;
+      const mod100 = num % 100;
+      if (mod100 >= 11 && mod100 <= 13) return `${num}th`;
+      switch (num % 10) {
+        case 1: return `${num}st`;
+        case 2: return `${num}nd`;
+        case 3: return `${num}rd`;
+        default: return `${num}th`;
+      }
     }
 
-    let appState = getCleanInitialState();
+    function getRevisionFlagBadgeHtml(revisionCount) {
+      const count = Number(revisionCount) || 0;
+      if (count <= 0) return '';
+      return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#F73C5C]/20 text-[#F73C5C] border border-[#F73C5C]/45">Returned • ${getOrdinalSuffix(count)} Revision</span>`;
+    }
+
+    appState = getCleanInitialState();
     let activeTab = 'overview';
     let csmViewMode = 'table';
     let designersViewMode = 'cards';
@@ -1672,10 +1807,9 @@
     let editingCommentId = null;
     let pendingAssignSourceLeadId = null;
     let pendingLeadPdfDataUrl = '';
-
-    let activeOperator = loadSessionOperator();
+    let activePersonalScope = 'csm';
+    let activePersonalOwnerKey = '';
     let pendingOperatorAction = null;
-    let currentAuthProfile = null;
     let authorizedUsers = [];
     let onlineSessions = [];
     let presenceIntervalId = null;
@@ -1702,7 +1836,8 @@
         archivedLeads: Array.isArray(raw.archivedLeads) ? raw.archivedLeads : [],
         archivedProjects: Array.isArray(raw.archivedProjects) ? raw.archivedProjects : [],
         historyLog: Array.isArray(raw.historyLog) ? raw.historyLog : [],
-        teamTodos: Array.isArray(raw.teamTodos) ? raw.teamTodos : []
+        teamTodos: Array.isArray(raw.teamTodos) ? raw.teamTodos : [],
+        personalSpaces: (raw.personalSpaces && typeof raw.personalSpaces === 'object') ? raw.personalSpaces : {}
       };
       merged.designers.forEach(d => {
         if (!d.memberType) {
@@ -2671,6 +2806,7 @@ service cloud.firestore {
       document.getElementById('navArchiveCount').textContent = totalArchived;
       const histBadge = document.getElementById('navHistoryCount');
       if (histBadge) histBadge.textContent = (appState.historyLog || []).length;
+      updatePersonalSpaceBadges();
     }
 
     function populateAllStateDropdowns() {
@@ -2781,7 +2917,7 @@ service cloud.firestore {
             csmAlerts.push({
               color: '#10B981',
               tag: 'Finance Queue Alert',
-              title: `${wonLead.company} (${formatCurrencyUSD(wonLead.dealValue || PACKAGES[wonLead.packageTier]?.defaultPrice || 1750)}) has not been sent to Finance`,
+              title: `${wonLead.company} (${PACKAGES[wonLead.packageTier]?.badge || 'TIER 2'}) has not been sent to Finance`,
               actionLabel: canManageFinance ? 'Send to Finance' : 'CSM / Admin Only',
               actionEnabled: canManageFinance,
               onclick: `openCreateInvoiceModal('${wonLead.id}')`
@@ -2915,7 +3051,6 @@ service cloud.firestore {
 
       document.getElementById('packagesMatrixGrid').innerHTML = Object.values(PACKAGES).map(pkg => {
         const isRecurring = pkg.billingType === 'Monthly Recurring';
-        const priceLabel = isRecurring ? `${formatCurrencyUSD(pkg.defaultPrice)} / mo` : formatCurrencyUSD(pkg.defaultPrice);
         return `
         <div class="bg-[#161618] border border-[#262629] rounded-2xl p-5 flex flex-col justify-between transition">
           <div>
@@ -2925,8 +3060,7 @@ service cloud.firestore {
               </span>
               <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${isRecurring ? 'bg-purple-500/15 text-purple-300 border border-purple-500/35' : 'bg-[#0D0D0D] text-zinc-400 border border-[#262629]'}">${pkg.billingType}</span>
             </div>
-            <h3 class="font-display text-base font-bold text-white mb-0.5">${pkg.name}</h3>
-            <div class="font-display text-lg font-extrabold mb-2" style="color: ${pkg.accent}">${priceLabel}</div>
+            <h3 class="font-display text-base font-bold text-white mb-2">${pkg.name}</h3>
             <p class="text-xs text-zinc-400 mb-3">${pkg.summary}</p>
 
             <div class="flex items-center gap-2 text-[11px] font-semibold text-zinc-300 bg-[#0D0D0D] px-3 py-1.5 rounded-lg border border-[#262629] mb-3">
@@ -3640,7 +3774,6 @@ service cloud.firestore {
           const isDiscovery = lead.status === 'Discovery Call';
           const pkgKey = lead.packageTier || 'tier2';
           const pkg = PACKAGES[pkgKey] || PACKAGES.tier2;
-          const dealVal = lead.dealValue !== undefined ? lead.dealValue : pkg.defaultPrice;
           const comments = lead.comments || [];
           const latestComment = comments.length > 0 ? comments[comments.length - 1] : null;
           const hasPdf = Boolean(lead.profilePdfUrl);
@@ -3652,7 +3785,7 @@ service cloud.firestore {
                   <div>
                     <div class="flex items-center gap-1.5 mb-1">
                       ${stateCode ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#0D0D0D] text-[#48CAED] border border-[#262629]">${stateCode}</span>` : ''}
-                      <span class="px-2 py-0.5 rounded text-[10px] font-extrabold" style="background-color: ${pkg.accent}20; color: ${pkg.accent};">${pkg.badge} • ${formatCurrencyUSD(dealVal)}${pkg.billingType === 'Monthly Recurring' ? '/mo' : ''}</span>
+                      <span class="px-2 py-0.5 rounded text-[10px] font-extrabold" style="background-color: ${pkg.accent}20; color: ${pkg.accent};">${pkg.badge} • ${pkg.billingType}</span>
                     </div>
                     <h3 class="font-display text-base font-extrabold text-white">${escapeHtml(lead.company)}</h3>
                     <p class="text-xs text-zinc-400">${escapeHtml(lead.rep || 'No Contact')} ${lead.position ? `• ${escapeHtml(lead.position)}` : ''}</p>
@@ -3682,18 +3815,15 @@ service cloud.firestore {
                   </div>
                 </div>
 
-                <div class="flex items-center gap-2">
-                  <select onchange="updateLeadPackageTier('${lead.id}', this.value)" class="flex-1 bg-[#0D0D0D] border border-[#262629] rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
-                    <option value="tier1" ${pkgKey === 'tier1' ? 'selected' : ''}>Tier 1 — Starter ($1,250)</option>
-                    <option value="tier2" ${pkgKey === 'tier2' ? 'selected' : ''}>Tier 2 — Growth ($1,750)</option>
-                    <option value="tier3" ${pkgKey === 'tier3' ? 'selected' : ''}>Tier 3 — Full Scale ($2,250)</option>
-                    <option value="addon" ${pkgKey === 'addon' ? 'selected' : ''}>Maintenance ($300/mo)</option>
-                    <option value="ads" ${pkgKey === 'ads' ? 'selected' : ''}>Paid Ads ($500/mo)</option>
+                <div>
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Selected Package Tier</label>
+                  <select onchange="updateLeadPackageTier('${lead.id}', this.value)" class="w-full bg-[#0D0D0D] border border-[#262629] rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
+                    <option value="tier1" ${pkgKey === 'tier1' ? 'selected' : ''}>Tier 1 — Starter Funnel</option>
+                    <option value="tier2" ${pkgKey === 'tier2' ? 'selected' : ''}>Tier 2 — Growth System</option>
+                    <option value="tier3" ${pkgKey === 'tier3' ? 'selected' : ''}>Tier 3 — Full Scale Architecture</option>
+                    <option value="addon" ${pkgKey === 'addon' ? 'selected' : ''}>Monthly Maintenance Retainer</option>
+                    <option value="ads" ${pkgKey === 'ads' ? 'selected' : ''}>Paid Ads Management (Add-On)</option>
                   </select>
-                  <div class="flex items-center bg-[#0D0D0D] border border-[#262629] rounded-lg px-2 py-1.5 text-xs">
-                    <span class="text-emerald-400 font-bold mr-1">$</span>
-                    <input type="number" value="${dealVal}" onchange="updateLeadDealValue('${lead.id}', this.value)" class="w-16 bg-transparent text-white font-bold outline-none" />
-                  </div>
                 </div>
 
                 <button onclick="openLeadCommentModal('${lead.id}')" class="w-full text-left px-3 py-2 rounded-xl bg-[#0D0D0D] hover:bg-[#202026] border border-[#262629] text-xs transition">
@@ -3743,7 +3873,6 @@ service cloud.firestore {
         const comments = lead.comments || [];
         const latestComment = comments.length > 0 ? comments[comments.length - 1] : null;
         const pkgKey = lead.packageTier || 'tier2';
-        const dealVal = lead.dealValue !== undefined ? lead.dealValue : (PACKAGES[pkgKey]?.defaultPrice || 1750);
         const hasPdf = Boolean(lead.profilePdfUrl);
 
         return `
@@ -3790,15 +3919,15 @@ service cloud.firestore {
                 <select onchange="updateLeadPackageTier('${lead.id}', this.value)" class="w-full text-[11px] font-bold rounded-lg px-2 py-1 bg-[#0D0D0D] text-white border border-[#262629] outline-none">
                   <option value="tier1" ${pkgKey === 'tier1' ? 'selected' : ''}>Tier 1 ($1,250)</option>
                   <option value="tier2" ${pkgKey === 'tier2' ? 'selected' : ''}>Tier 2 ($1,750)</option>
-                  <option value="tier3" ${pkgKey === 'tier3' ? 'selected' : ''}>Tier 3 ($2,250)</option>
-                  <option value="addon" ${pkgKey === 'addon' ? 'selected' : ''}>Maint. ($300/mo)</option>
-                  <option value="ads" ${pkgKey === 'ads' ? 'selected' : ''}>Paid Ads ($500/mo)</option>
-                </select>
-                <div class="flex items-center bg-[#0D0D0D] border border-[#262629] rounded-lg px-2 py-0.5 text-xs">
-                  <span class="text-emerald-400 font-bold mr-1">$</span>
-                  <input type="number" value="${dealVal}" onchange="updateLeadDealValue('${lead.id}', this.value)" class="w-full bg-transparent text-emerald-300 font-bold outline-none" />
-                </div>
-              </div>
+            <!-- 8. Package Tier (No Prices Visible to CSM) -->
+            <td class="py-2.5 px-3">
+              <select onchange="updateLeadPackageTier('${lead.id}', this.value)" class="w-full text-[11px] font-bold rounded-lg px-2.5 py-1.5 bg-[#0D0D0D] text-white border border-[#262629] outline-none">
+                <option value="tier1" ${pkgKey === 'tier1' ? 'selected' : ''}>Tier 1 — Starter Funnel</option>
+                <option value="tier2" ${pkgKey === 'tier2' ? 'selected' : ''}>Tier 2 — Growth System</option>
+                <option value="tier3" ${pkgKey === 'tier3' ? 'selected' : ''}>Tier 3 — Full Scale Architecture</option>
+                <option value="addon" ${pkgKey === 'addon' ? 'selected' : ''}>Monthly Maintenance Retainer</option>
+                <option value="ads" ${pkgKey === 'ads' ? 'selected' : ''}>Paid Ads Management (Add-On)</option>
+              </select>
             </td>
 
             <!-- 9. Engagement Status & Handoffs -->
@@ -3906,10 +4035,10 @@ service cloud.firestore {
         lead.dealValue = PACKAGES[tierKey]?.defaultPrice || 1750;
         lead.updatedBy = operator.name;
         lead.updatedAt = formatNowTimestamp();
-        recordAuditLog('LEAD', 'Updated Package Tier', lead.company, `${PACKAGES[tierKey]?.name || tierKey} (${formatCurrencyUSD(lead.dealValue)})`);
+        recordAuditLog('LEAD', 'Updated Package Tier', lead.company, `${PACKAGES[tierKey]?.name || tierKey}`);
         saveState();
         renderCsmTable();
-        showToast(`Package set to ${PACKAGES[tierKey]?.badge || tierKey} (${formatCurrencyUSD(lead.dealValue)})`);
+        showToast(`Package set to ${PACKAGES[tierKey]?.name || tierKey}`);
       });
     }
 
@@ -4325,11 +4454,15 @@ service cloud.firestore {
           const pct = total > 0 ? Math.round((done / total) * 100) : 0;
           const deckComments = proj.comments || [];
           const hasPdf = Boolean(proj.profilePdfUrl);
+          const revFlag = getRevisionFlagBadgeHtml(proj.revisionCount);
 
           return `
             <tr class="hover:bg-[#1B1B1F] transition">
               <td class="py-3 px-4">
-                <div class="font-bold text-white">${escapeHtml(proj.clientName)}</div>
+                <div class="font-bold text-white flex flex-wrap items-center gap-1.5">
+                  <span>${escapeHtml(proj.clientName)}</span>
+                  ${revFlag}
+                </div>
                 <span class="text-[11px] text-[#48CAED] font-semibold">State: ${escapeHtml(proj.state)}</span>
               </td>
               <td class="py-3 px-4">
@@ -4384,13 +4517,14 @@ service cloud.firestore {
         const deckComments = proj.comments || [];
         const latestDeckCmt = deckComments.length > 0 ? deckComments[deckComments.length - 1] : null;
         const hasPdf = Boolean(proj.profilePdfUrl);
+        const revFlag = getRevisionFlagBadgeHtml(proj.revisionCount);
 
         let statusStyle = 'bg-zinc-800 text-zinc-300 border-zinc-700';
         if (status === 'In Progress') statusStyle = 'bg-[#48CAED]/15 text-[#48CAED] border-[#48CAED]/40';
         if (status === 'Completed') statusStyle = 'bg-[#FF9D00]/20 text-[#FF9D00] border-[#FF9D00]/45';
 
         return `
-          <div class="bg-[#161618] border border-[#262629] rounded-2xl p-5 flex flex-col justify-between shadow-lg">
+          <div class="bg-[#161618] border ${Number(proj.revisionCount) > 0 ? 'border-[#F73C5C]/55' : 'border-[#262629]'} rounded-2xl p-5 flex flex-col justify-between shadow-lg">
             <div>
               <div class="flex items-start justify-between gap-2 mb-3">
                 <div class="flex flex-wrap items-center gap-1.5">
@@ -4401,6 +4535,7 @@ service cloud.firestore {
                   <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#0D0D0D] text-[#48CAED] border border-[#262629]">
                     ${escapeHtml(proj.state)}
                   </span>
+                  ${revFlag}
                 </div>
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border shrink-0 ${statusStyle}">
                   ${status}
@@ -4681,6 +4816,7 @@ service cloud.firestore {
           state: proj.state,
           designerId: proj.designerId,
           tierId: proj.tierId,
+          revisionCount: Number(proj.revisionCount) || 0,
           previewUrl,
           profilePdfTitle: proj.profilePdfTitle || '',
           profilePdfUrl: proj.profilePdfUrl || '',
@@ -4752,11 +4888,15 @@ service cloud.firestore {
           const designer = appState.designers.find(d => d.id === item.designerId);
           const comments = item.comments || [];
           const hasPdf = Boolean(item.profilePdfUrl);
+          const revFlag = getRevisionFlagBadgeHtml(item.revisionCount);
 
           return `
             <tr class="hover:bg-[#1B1B1F] transition">
               <td class="py-3 px-4">
-                <div class="font-bold text-white">${escapeHtml(item.clientName)} (${escapeHtml(item.state)})</div>
+                <div class="font-bold text-white flex flex-wrap items-center gap-1.5">
+                  <span>${escapeHtml(item.clientName)} (${escapeHtml(item.state)})</span>
+                  ${revFlag}
+                </div>
                 <div class="text-xs text-zinc-400">${pkg.name}</div>
               </td>
               <td class="py-3 px-4 text-xs text-zinc-200 font-semibold">${designer ? escapeHtml(designer.name) : 'Designer'}</td>
@@ -4794,14 +4934,16 @@ service cloud.firestore {
         const comments = item.comments || [];
         const latestCmt = comments.length > 0 ? comments[comments.length - 1] : null;
         const hasPdf = Boolean(item.profilePdfUrl);
+        const revFlag = getRevisionFlagBadgeHtml(item.revisionCount);
 
         return `
           <div class="bg-[#161618] border border-[#262629] rounded-2xl p-5 flex flex-col justify-between space-y-4">
             <div class="space-y-3">
               <div class="flex items-start justify-between gap-2">
-                <div class="flex items-center gap-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
                   <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold" style="background-color: ${pkg.accent}20; color: ${pkg.accent};">${pkg.badge}</span>
                   <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#0D0D0D] text-[#48CAED] border border-[#262629]">${escapeHtml(item.state)}</span>
+                  ${revFlag}
                 </div>
                 <select onchange="updateApprovalStatus('${item.id}', this.value)" class="text-xs font-bold rounded-lg px-2.5 py-1.5 border outline-none cursor-pointer ${getApprovalStatusStyle(item.status)}">
                   ${APPROVAL_STATUSES.map(st => `<option value="${st}" class="bg-[#161618] text-white" ${item.status === st ? 'selected' : ''}>${st}</option>`).join('')}
@@ -4878,6 +5020,9 @@ service cloud.firestore {
       if (idx === -1) return;
       requireOperator((operator) => {
         const [item] = appState.approvals.splice(idx, 1);
+        const nextRevisionNum = (Number(item.revisionCount) || 0) + 1;
+        const revisionOrdinal = getOrdinalSuffix(nextRevisionNum);
+
         const restoredProj = item.originalProject || {
           id: 'proj-' + Date.now(),
           clientName: item.clientName,
@@ -4886,29 +5031,38 @@ service cloud.firestore {
           tierId: item.tierId,
           hasAddon: false,
           createdAt: new Date().toISOString().split('T')[0],
-          checklist: [{ id: 't-' + Date.now(), text: 'Apply Review & Approval Revisions', done: false, comments: [] }]
+          checklist: []
         };
+        restoredProj.revisionCount = nextRevisionNum;
         restoredProj.previewUrl = item.previewUrl;
         restoredProj.profilePdfTitle = item.profilePdfTitle || restoredProj.profilePdfTitle || '';
         restoredProj.profilePdfUrl = item.profilePdfUrl || restoredProj.profilePdfUrl || '';
         restoredProj.updatedBy = operator.name;
         restoredProj.updatedAt = formatNowTimestamp();
 
+        if (!Array.isArray(restoredProj.checklist)) restoredProj.checklist = [];
+        restoredProj.checklist.push({
+          id: 'rev-' + Date.now(),
+          text: `${revisionOrdinal} Revision: Apply Review & Approval feedback`,
+          done: false,
+          comments: []
+        });
+
         const retainedThread = Array.isArray(item.comments) ? [...item.comments] : [];
         retainedThread.push({
           id: 'cmt-' + Date.now(),
           author: operator.name,
           role: operator.role,
-          text: 'Returned from Review & Approval to Funnel Designer for revisions.',
+          text: `Returned from Review & Approval to Funnel Designer (${revisionOrdinal} Revision).`,
           timestamp: formatNowTimestamp()
         });
         restoredProj.comments = retainedThread;
 
         appState.projects.unshift(restoredProj);
-        recordAuditLog('APPROVAL', 'Returned Build to Funnel Designer', item.clientName, `Sent back by ${operator.name} with all comments retained`);
+        recordAuditLog('APPROVAL', `Returned Build (${revisionOrdinal} Revision)`, item.clientName, `Sent back to Funnel Designer by ${operator.name} with all comments retained`);
         saveState();
         switchTab('designers');
-        showToast(`Returned "${item.clientName}" to Funnel Designer with all comments retained!`);
+        showToast(`Returned "${item.clientName}" to Funnel Designer (${revisionOrdinal} Revision)!`);
       });
     }
 
@@ -5242,7 +5396,6 @@ service cloud.firestore {
       const lead = appState.leads.find(l => l.id === leadId);
       if (!lead) return;
       const pkgKey = lead.packageTier || 'tier2';
-      const dealVal = lead.dealValue !== undefined ? lead.dealValue : (PACKAGES[pkgKey]?.defaultPrice || 1750);
 
       document.getElementById('detailInspectorBadge').textContent = 'Client Success Manager Record';
       document.getElementById('detailInspectorTitle').textContent = lead.company;
@@ -5280,18 +5433,14 @@ service cloud.firestore {
             <div>
               <label class="block font-semibold text-zinc-400 mb-1">Package Tier</label>
               <select id="detLeadTier" class="w-full bg-[#0D0D0D] border border-[#262629] rounded-xl px-3 py-2 text-white outline-none">
-                <option value="tier1" ${pkgKey === 'tier1' ? 'selected' : ''}>Tier 1 — Starter Funnel ($1,250)</option>
-                <option value="tier2" ${pkgKey === 'tier2' ? 'selected' : ''}>Tier 2 — Growth System ($1,750)</option>
-                <option value="tier3" ${pkgKey === 'tier3' ? 'selected' : ''}>Tier 3 — Full Scale Architecture ($2,250)</option>
-                <option value="addon" ${pkgKey === 'addon' ? 'selected' : ''}>Monthly Maintenance Retainer ($300/mo)</option>
-                <option value="ads" ${pkgKey === 'ads' ? 'selected' : ''}>Paid Ads Management Add-On ($500/mo)</option>
+                <option value="tier1" ${pkgKey === 'tier1' ? 'selected' : ''}>Tier 1 — Starter Funnel</option>
+                <option value="tier2" ${pkgKey === 'tier2' ? 'selected' : ''}>Tier 2 — Growth System</option>
+                <option value="tier3" ${pkgKey === 'tier3' ? 'selected' : ''}>Tier 3 — Full Scale Architecture</option>
+                <option value="addon" ${pkgKey === 'addon' ? 'selected' : ''}>Monthly Maintenance Retainer</option>
+                <option value="ads" ${pkgKey === 'ads' ? 'selected' : ''}>Paid Ads Management (Add-On)</option>
               </select>
             </div>
             <div>
-              <label class="block font-semibold text-zinc-400 mb-1">Deal Value (USD)</label>
-              <input id="detLeadVal" type="number" step="0.01" value="${dealVal}" class="w-full bg-[#0D0D0D] border border-[#262629] rounded-xl px-3 py-2 text-emerald-400 font-bold outline-none" />
-            </div>
-            <div class="sm:col-span-2">
               <label class="block font-semibold text-zinc-400 mb-1">Engagement Status</label>
               <select id="detLeadStatus" class="w-full bg-[#0D0D0D] border border-[#262629] rounded-xl px-3 py-2 text-white outline-none">
                 ${LEAD_STATUSES.map(st => `<option value="${st}" ${lead.status === st ? 'selected' : ''}>${st}</option>`).join('')}
@@ -5320,6 +5469,7 @@ service cloud.firestore {
       const lead = appState.leads.find(l => l.id === leadId);
       if (!lead) return;
       requireOperator((operator) => {
+        const selectedTier = document.getElementById('detLeadTier').value;
         lead.company = document.getElementById('detLeadCompany').value.trim();
         lead.rep = document.getElementById('detLeadRep').value.trim();
         lead.position = document.getElementById('detLeadPos').value.trim();
@@ -5327,8 +5477,8 @@ service cloud.firestore {
         lead.phone = document.getElementById('detLeadPhone').value.trim();
         lead.website = document.getElementById('detLeadWeb').value.trim();
         lead.address = document.getElementById('detLeadAddr').value.trim();
-        lead.packageTier = document.getElementById('detLeadTier').value;
-        lead.dealValue = Number(document.getElementById('detLeadVal').value) || 0;
+        lead.packageTier = selectedTier;
+        lead.dealValue = PACKAGES[selectedTier]?.defaultPrice || 1750;
         lead.status = document.getElementById('detLeadStatus').value;
         lead.updatedBy = operator.name;
         lead.updatedAt = formatNowTimestamp();
@@ -5938,6 +6088,266 @@ service cloud.firestore {
         rerenderCurrentTab();
         showToast(`Comment removed (${operator.name})`);
       });
+    }
+
+    // =========================================================================
+    // 8B-2. PERSONAL PRODUCTIVITY SPACE (URGENT / PRIORITY / ON STANDBY)
+    // =========================================================================
+    function getDefaultPersonalOwnerForScope(scope) {
+      if (activeOperator && activeOperator.name) return activeOperator.name;
+      if (currentAuthProfile && currentAuthProfile.name) return currentAuthProfile.name;
+      const matchingMember = appState.designers.find(d =>
+        scope === 'csm' ? d.memberType === 'csm' : (!d.memberType || d.memberType === 'designer')
+      );
+      return matchingMember ? matchingMember.name : (scope === 'csm' ? 'CSM 1' : 'FD1');
+    }
+
+    function ensurePersonalSpaceRecord(scope, ownerName) {
+      if (!appState.personalSpaces || typeof appState.personalSpaces !== 'object') {
+        appState.personalSpaces = {};
+      }
+      const key = `${scope}::${ownerName.trim()}`;
+      if (!appState.personalSpaces[key]) {
+        appState.personalSpaces[key] = {
+          scope,
+          ownerName: ownerName.trim(),
+          tasks: [],
+          scratchpad: ''
+        };
+      }
+      return key;
+    }
+
+    function updatePersonalSpaceBadges() {
+      const spaces = Object.values(appState.personalSpaces || {});
+      const csmOpen = spaces
+        .filter(s => s.scope === 'csm')
+        .reduce((sum, s) => sum + (s.tasks || []).filter(t => !t.done).length, 0);
+      const fdOpen = spaces
+        .filter(s => s.scope === 'designer')
+        .reduce((sum, s) => sum + (s.tasks || []).filter(t => !t.done).length, 0);
+
+      const csmBadge = document.getElementById('csmPersonalBadge');
+      const fdBadge = document.getElementById('fdPersonalBadge');
+      if (csmBadge) csmBadge.textContent = csmOpen;
+      if (fdBadge) fdBadge.textContent = fdOpen;
+    }
+
+    function openPersonalTrackerModal(scope) {
+      activePersonalScope = scope === 'designer' ? 'designer' : 'csm';
+      const defaultOwner = getDefaultPersonalOwnerForScope(activePersonalScope);
+      activePersonalOwnerKey = ensurePersonalSpaceRecord(activePersonalScope, defaultOwner);
+
+      const roleBadge = document.getElementById('personalTrackerRoleBadge');
+      if (roleBadge) {
+        roleBadge.textContent = activePersonalScope === 'csm'
+          ? 'Client Success Manager • Personal Productivity Space'
+          : 'Funnel Designer • Personal Productivity Space';
+      }
+
+      toggleNewPersonalSpaceForm(false);
+      populatePersonalSpaceOwnerDropdown();
+      renderPersonalTrackerModal();
+      openModal('personalTrackerModal');
+    }
+
+    function populatePersonalSpaceOwnerDropdown() {
+      const sel = document.getElementById('personalSpaceOwnerSelect');
+      if (!sel) return;
+
+      const ownerNames = new Set();
+      appState.designers.forEach(d => {
+        if (activePersonalScope === 'csm' && (d.memberType === 'csm' || d.memberType === 'admin')) {
+          ownerNames.add(d.name);
+        }
+        if (activePersonalScope === 'designer' && (!d.memberType || d.memberType === 'designer' || d.memberType === 'admin')) {
+          ownerNames.add(d.name);
+        }
+      });
+
+      Object.values(appState.personalSpaces || {}).forEach(sp => {
+        if (sp && sp.scope === activePersonalScope && sp.ownerName) {
+          ownerNames.add(sp.ownerName);
+        }
+      });
+
+      const currentSpace = appState.personalSpaces[activePersonalOwnerKey];
+      if (currentSpace && currentSpace.ownerName) ownerNames.add(currentSpace.ownerName);
+
+      sel.innerHTML = Array.from(ownerNames).map(name => {
+        const key = `${activePersonalScope}::${name}`;
+        const openCount = (appState.personalSpaces[key]?.tasks || []).filter(t => !t.done).length;
+        return `<option value="${escapeHtml(name)}" ${key === activePersonalOwnerKey ? 'selected' : ''}>${escapeHtml(name)}'s Space (${openCount} active)</option>`;
+      }).join('');
+    }
+
+    function onPersonalSpaceOwnerChange(ownerName) {
+      if (!ownerName) return;
+      activePersonalOwnerKey = ensurePersonalSpaceRecord(activePersonalScope, ownerName);
+      renderPersonalTrackerModal();
+    }
+
+    function toggleNewPersonalSpaceForm(forceState) {
+      const form = document.getElementById('newPersonalSpaceForm');
+      if (!form) return;
+      const shouldShow = typeof forceState === 'boolean' ? forceState : form.classList.contains('hidden');
+      if (shouldShow) {
+        form.classList.remove('hidden');
+        const inp = document.getElementById('newPersonalSpaceNameInput');
+        if (inp) { inp.value = ''; inp.focus(); }
+      } else {
+        form.classList.add('hidden');
+      }
+    }
+
+    function createNewPersonalSpace(e) {
+      e.preventDefault();
+      const inp = document.getElementById('newPersonalSpaceNameInput');
+      const name = inp.value.trim();
+      if (!name) return;
+
+      activePersonalOwnerKey = ensurePersonalSpaceRecord(activePersonalScope, name);
+      if (!appState.designers.some(d => d.name.toLowerCase() === name.toLowerCase())) {
+        appState.designers.push({
+          id: 'member-' + Date.now(),
+          name,
+          role: activePersonalScope === 'csm' ? 'Client Success Manager' : 'Funnel Designer',
+          memberType: activePersonalScope === 'csm' ? 'csm' : 'designer'
+        });
+      }
+      saveState();
+      toggleNewPersonalSpaceForm(false);
+      populatePersonalSpaceOwnerDropdown();
+      renderPersonalTrackerModal();
+      showToast(`Created personal productivity space for ${name}`);
+    }
+
+    function renderPersonalTrackerModal() {
+      const space = appState.personalSpaces[activePersonalOwnerKey];
+      if (!space) return;
+      const tasks = Array.isArray(space.tasks) ? space.tasks : [];
+
+      const lanes = [
+        { key: 'urgent', listId: 'personalUrgentList', countId: 'personalUrgentCount', nextLane: 'priority', nextLabel: '→ Priority' },
+        { key: 'priority', listId: 'personalPriorityList', countId: 'personalPriorityCount', nextLane: 'urgent', nextLabel: '↑ Urgent' },
+        { key: 'standby', listId: 'personalStandbyList', countId: 'personalStandbyCount', nextLane: 'priority', nextLabel: '↑ Priority' }
+      ];
+
+      lanes.forEach(lane => {
+        const laneTasks = tasks.filter(t => (t.lane || 'priority') === lane.key);
+        const countEl = document.getElementById(lane.countId);
+        const listEl = document.getElementById(lane.listId);
+        if (countEl) countEl.textContent = laneTasks.filter(t => !t.done).length;
+        if (!listEl) return;
+
+        if (laneTasks.length === 0) {
+          listEl.innerHTML = `<div class="p-4 rounded-xl border border-dashed border-[#262629] text-center text-[11px] text-zinc-500">No ${lane.key === 'standby' ? 'on standby' : lane.key} items yet.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = laneTasks.map(t => `
+          <div class="p-2.5 rounded-xl bg-[#161618] border border-[#262629] space-y-1.5 text-xs">
+            <div class="flex items-start justify-between gap-2">
+              <label class="flex items-start gap-2 cursor-pointer flex-1">
+                <input type="checkbox" ${t.done ? 'checked' : ''} onchange="togglePersonalTask('${t.id}')" class="mt-0.5 accent-[#FF9D00] rounded cursor-pointer shrink-0" />
+                <span class="${t.done ? 'line-through text-zinc-500' : 'text-zinc-100 font-medium'} break-words">${escapeHtml(t.text)}</span>
+              </label>
+              <button type="button" onclick="deletePersonalTask('${t.id}')" title="Remove item" class="text-zinc-500 hover:text-[#F73C5C] px-1 shrink-0">✕</button>
+            </div>
+            <div class="flex items-center justify-between gap-1.5 pt-1 border-t border-[#262629]/70 text-[10px]">
+              <span class="text-zinc-400 truncate">${t.due ? `⏰ ${escapeHtml(t.due)}` : escapeHtml(t.createdAt || '')}</span>
+              <div class="flex items-center gap-1 shrink-0">
+                ${lane.key !== 'urgent' ? `<button type="button" onclick="movePersonalTaskLane('${t.id}', 'urgent')" class="px-1.5 py-0.5 rounded bg-[#F73C5C]/15 text-[#F73C5C] font-bold">Urgent</button>` : ''}
+                ${lane.key !== 'priority' ? `<button type="button" onclick="movePersonalTaskLane('${t.id}', 'priority')" class="px-1.5 py-0.5 rounded bg-[#FF9D00]/15 text-[#FF9D00] font-bold">Priority</button>` : ''}
+                ${lane.key !== 'standby' ? `<button type="button" onclick="movePersonalTaskLane('${t.id}', 'standby')" class="px-1.5 py-0.5 rounded bg-[#48CAED]/15 text-[#48CAED] font-bold">Standby</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      });
+
+      const scratchEl = document.getElementById('personalScratchpadArea');
+      if (scratchEl && scratchEl.value !== (space.scratchpad || '')) {
+        scratchEl.value = space.scratchpad || '';
+      }
+      populatePersonalSpaceOwnerDropdown();
+    }
+
+    function addPersonalTask(e) {
+      e.preventDefault();
+      const space = appState.personalSpaces[activePersonalOwnerKey];
+      if (!space) return;
+      const inp = document.getElementById('personalTaskInput');
+      const lane = document.getElementById('personalTaskLaneSelect').value;
+      const due = document.getElementById('personalTaskDueInput').value.trim();
+      const text = inp.value.trim();
+      if (!text) return;
+
+      if (!Array.isArray(space.tasks)) space.tasks = [];
+      space.tasks.unshift({
+        id: 'ptask-' + Date.now(),
+        text,
+        lane,
+        due,
+        done: false,
+        createdAt: formatNowTimestamp()
+      });
+      inp.value = '';
+      document.getElementById('personalTaskDueInput').value = '';
+      saveState();
+      renderPersonalTrackerModal();
+      showToast(`Added to ${space.ownerName}'s ${lane === 'standby' ? 'On Standby' : lane.toUpperCase()} list`);
+    }
+
+    function togglePersonalTask(taskId) {
+      const space = appState.personalSpaces[activePersonalOwnerKey];
+      if (!space) return;
+      const task = (space.tasks || []).find(t => t.id === taskId);
+      if (!task) return;
+      task.done = !task.done;
+      saveState();
+      renderPersonalTrackerModal();
+    }
+
+    function movePersonalTaskLane(taskId, targetLane) {
+      const space = appState.personalSpaces[activePersonalOwnerKey];
+      if (!space) return;
+      const task = (space.tasks || []).find(t => t.id === taskId);
+      if (!task) return;
+      task.lane = targetLane;
+      saveState();
+      renderPersonalTrackerModal();
+    }
+
+    function deletePersonalTask(taskId) {
+      const space = appState.personalSpaces[activePersonalOwnerKey];
+      if (!space) return;
+      space.tasks = (space.tasks || []).filter(t => t.id !== taskId);
+      saveState();
+      renderPersonalTrackerModal();
+    }
+
+    function clearCompletedPersonalTasks() {
+      const space = appState.personalSpaces[activePersonalOwnerKey];
+      if (!space) return;
+      space.tasks = (space.tasks || []).filter(t => !t.done);
+      saveState();
+      renderPersonalTrackerModal();
+      showToast('Cleared completed tasks');
+    }
+
+    let scratchpadSaveTimer = null;
+    function savePersonalScratchpad(val) {
+      const space = appState.personalSpaces[activePersonalOwnerKey];
+      if (!space) return;
+      space.scratchpad = val;
+      const tag = document.getElementById('personalScratchpadSavedTag');
+      if (tag) tag.textContent = 'Saving...';
+      clearTimeout(scratchpadSaveTimer);
+      scratchpadSaveTimer = setTimeout(() => {
+        saveState();
+        if (tag) tag.textContent = 'Saved ✓';
+      }, 450);
     }
 
     // =========================================================================
