@@ -864,6 +864,20 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center bg-[#0D0D0D] p-1 rounded-xl border border-[#262629]">
+            <button id="mapViewCardsBtn" onclick="setOutreachMapViewMode('cards')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#FF9D00] text-[#0D0D0D] transition">
+              Card Deck View
+            </button>
+            <button id="mapViewTableBtn" onclick="setOutreachMapViewMode('table')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition">
+              Table View
+            </button>
+          </div>
+          <button type="button" id="adminAddMapTargetBtn" onclick="openAddMapTargetModal()" class="hidden px-4 py-2.5 rounded-xl bg-[#FF9D00] hover:bg-[#ffb033] text-[#0D0D0D] text-xs sm:text-sm font-extrabold shadow-lg shadow-[#FF9D00]/20 transition">
+            + Add Target City / State
+          </button>
+        </div>
+      </div>
+
       <!-- Interactive Leaflet Street View Map (Left) + Selected City Spotlight & Comments (Right) -->
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
         <!-- Left: Leaflet Street Map -->
@@ -877,9 +891,9 @@
               <span class="inline-flex items-center gap-1 text-zinc-300"><span class="w-2 h-2 rounded-full bg-[#F73C5C]"></span>Re-engage</span>
             </div>
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="focusMapOnNation('US')" class="px-2 py-1 rounded-lg bg-[#0D0D0D] hover:bg-[#1E1E22] text-[#FF9D00] border border-[#FF9D00]/40 font-bold text-[11px]">🇺🇸 US</button>
-              <button type="button" onclick="focusMapOnNation('UK')" class="px-2 py-1 rounded-lg bg-[#0D0D0D] hover:bg-[#1E1E22] text-[#48CAED] border border-[#48CAED]/40 font-bold text-[11px]">🇬🇧 UK</button>
-              <button type="button" onclick="focusMapOnNation('AU')" class="px-2 py-1 rounded-lg bg-[#0D0D0D] hover:bg-[#1E1E22] text-purple-300 border border-purple-500/40 font-bold text-[11px]">🇦🇺 AU</button>
+              <button type="button" onclick="focusMapOnNation('US')" class="px-2.5 py-1 rounded-lg bg-[#0D0D0D] hover:bg-[#1E1E22] text-[#FF9D00] border border-[#FF9D00]/40 font-bold text-[11px]">🇺🇸 US Street View</button>
+              <button type="button" onclick="focusMapOnNation('UK')" class="px-2.5 py-1 rounded-lg bg-[#0D0D0D] hover:bg-[#1E1E22] text-[#48CAED] border border-[#48CAED]/40 font-bold text-[11px]">🇬🇧 UK Street View</button>
+              <button type="button" onclick="focusMapOnNation('AU')" class="px-2.5 py-1 rounded-lg bg-[#0D0D0D] hover:bg-[#1E1E22] text-purple-300 border border-purple-500/40 font-bold text-[11px]">🇦🇺 AU Street View</button>
             </div>
           </div>
           <div id="outreachLeafletMap" class="w-full h-[380px] sm:h-[440px] flex-1 z-10"></div>
