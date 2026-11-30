@@ -442,7 +442,7 @@
             <p class="text-xs text-zinc-400 mt-0.5">Live task completion rates and project pipeline status per designer</p>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="openRosterModal()" class="px-3 py-1.5 rounded-lg bg-[#1E1E22] hover:bg-[#27272C] text-xs font-semibold text-[#48CAED] border border-[#48CAED]/30 transition">
+            <button id="ovManageRosterBtn" onclick="openRosterModal()" class="hidden px-3 py-1.5 rounded-lg bg-[#1E1E22] hover:bg-[#27272C] text-xs font-semibold text-[#48CAED] border border-[#48CAED]/30 transition">
               Manage / Rename Team Roster
             </button>
             <button id="ovOpenWorkspaceBtn" onclick="switchTab('designers')" class="px-3 py-1.5 rounded-lg bg-[#1E1E22] hover:bg-[#27272C] text-xs font-semibold text-zinc-300 border border-[#262629] transition">
@@ -469,7 +469,6 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Card Deck vs Table View Toggle -->
           <div class="flex items-center bg-[#0D0D0D] p-1 rounded-xl border border-[#262629]">
             <button id="clientHubViewCardsBtn" onclick="setClientHubViewMode('cards')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#FF9D00] text-[#0D0D0D] transition">
               Card Deck View
@@ -491,7 +490,6 @@
       <div id="clientHubKpiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
       <div id="clientHubCardsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
 
-      <!-- Client Hub Table View -->
       <div id="clientHubTableContainer" class="hidden bg-[#161618] border border-[#262629] rounded-2xl overflow-hidden shadow-xl">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse min-w-[1180px]">
@@ -621,7 +619,6 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <!-- Table vs Card Deck vs Follow-Up Queue Toggle -->
           <div class="flex items-center bg-[#0D0D0D] p-1 rounded-xl border border-[#262629]">
             <button id="csmViewTableBtn" onclick="setCsmViewMode('table')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#FF9D00] text-[#0D0D0D] transition">
               Table View
@@ -748,7 +745,6 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
-          <!-- Card Deck vs Table View Toggle -->
           <div class="flex items-center bg-[#0D0D0D] p-1 rounded-xl border border-[#262629]">
             <button id="fdViewCardsBtn" onclick="setDesignersViewMode('cards')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#FF9D00] text-[#0D0D0D] transition">
               Card Deck View
@@ -764,7 +760,7 @@
           <button type="button" id="emptyResetBoardBtn" onclick="confirmResetAllBoardData()" class="hidden px-3.5 py-2.5 rounded-xl bg-[#F73C5C]/15 hover:bg-[#F73C5C]/25 text-[#F73C5C] border border-[#F73C5C]/40 text-xs font-bold transition">
             Empty / Reset Board Data
           </button>
-          <button onclick="openRosterModal()" class="px-4 py-2.5 rounded-xl bg-[#1E1E22] hover:bg-[#27272D] text-[#48CAED] border border-[#48CAED]/35 text-xs sm:text-sm font-semibold transition">
+          <button type="button" id="fdManageDesignersBtn" onclick="openRosterModal()" class="hidden px-4 py-2.5 rounded-xl bg-[#1E1E22] hover:bg-[#27272D] text-[#48CAED] border border-[#48CAED]/35 text-xs sm:text-sm font-semibold transition">
             Manage Designers
           </button>
           <button onclick="openAssignModal()" class="px-4 py-2.5 rounded-xl bg-[#FF9D00] hover:bg-[#ffb033] text-[#0D0D0D] text-xs sm:text-sm font-bold shadow-lg shadow-[#FF9D00]/20 transition">
@@ -837,7 +833,6 @@
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Card Deck vs Table View Toggle -->
           <div class="flex items-center bg-[#0D0D0D] p-1 rounded-xl border border-[#262629]">
             <button id="apprViewCardsBtn" onclick="setApprovalsViewMode('cards')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#FF9D00] text-[#0D0D0D] transition">
               Card Deck View
@@ -1248,7 +1243,7 @@
 
       <div id="operatorGridList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1"></div>
 
-      <div class="pt-3 border-t border-[#262629] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+      <div id="operatorRosterFooter" class="hidden pt-3 border-t border-[#262629] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
         <span class="text-zinc-400">Don't see your name?</span>
         <button type="button" onclick="closeModal('operatorModal'); openRosterModal();" class="text-[#48CAED] font-semibold hover:underline">
           + Add / Rename Team Member in Roster
@@ -2330,6 +2325,24 @@
       if (resetBoardBtn) {
         if (isAdmin) resetBoardBtn.classList.remove('hidden');
         else resetBoardBtn.classList.add('hidden');
+      }
+
+      const fdManageBtn = document.getElementById('fdManageDesignersBtn');
+      if (fdManageBtn) {
+        if (isAdmin) fdManageBtn.classList.remove('hidden');
+        else fdManageBtn.classList.add('hidden');
+      }
+
+      const ovManageBtn = document.getElementById('ovManageRosterBtn');
+      if (ovManageBtn) {
+        if (isAdmin) ovManageBtn.classList.remove('hidden');
+        else ovManageBtn.classList.add('hidden');
+      }
+
+      const opRosterFooter = document.getElementById('operatorRosterFooter');
+      if (opRosterFooter) {
+        if (isAdmin) opRosterFooter.classList.remove('hidden');
+        else opRosterFooter.classList.add('hidden');
       }
 
       const addWinBtn = document.getElementById('addCustomWinBtn');
@@ -5057,7 +5070,6 @@ service cloud.firestore {
                   </div>
                 </div>
 
-                <!-- Client Profile & Preferences PDF Slot -->
                 <div class="p-2.5 rounded-xl bg-[#0D0D0D] border ${hasPdf ? 'border-purple-500/45' : (isDiscovery ? 'border-[#FF9D00]/50' : 'border-[#262629]')} flex items-center justify-between gap-2 text-xs">
                   <div class="min-w-0">
                     <span class="text-[10px] font-bold uppercase tracking-wider ${hasPdf ? 'text-purple-300' : 'text-zinc-500'} block">
@@ -5155,14 +5167,12 @@ service cloud.firestore {
               </div>
             </td>
 
-            <!-- Package Tier Selector (No Pricing Shown to CSM) -->
             <td class="py-2.5 px-3">
               <select onchange="updateLeadPackageTier('${lead.id}', this.value)" class="w-full text-xs font-bold rounded-lg px-2 py-1.5 bg-[#0D0D0D] text-[#48CAED] border border-[#262629] outline-none cursor-pointer">
                 ${Object.values(PACKAGES).map(p => `<option value="${p.id}" class="bg-[#161618] text-white" ${pkgId === p.id ? 'selected' : ''}>${p.name}</option>`).join('')}
               </select>
             </td>
 
-            <!-- Engagement Status + Won Handoffs -->
             <td class="py-2.5 px-3">
               <div class="flex flex-col gap-1.5">
                 <select onchange="updateLeadStatus('${lead.id}', this.value)" class="text-xs font-bold rounded-lg px-2.5 py-1.5 border outline-none cursor-pointer ${getStatusBadgeStyle(lead.status)}">
@@ -5181,12 +5191,10 @@ service cloud.firestore {
               </div>
             </td>
 
-            <!-- Next Follow-Up Date -->
             <td class="py-2.5 px-3">
               <input type="date" value="${escapeHtml(lead.nextFollowUpDate || '')}" onchange="updateLeadFollowUpDate('${lead.id}', this.value)" class="bg-[#0D0D0D] border border-[#262629] focus:border-[#48CAED] rounded-lg px-2 py-1 text-[11px] text-zinc-200 outline-none" />
             </td>
 
-            <!-- Client Profile & Preferences PDF -->
             <td class="py-2.5 px-3">
               <div class="flex flex-col gap-1">
                 ${hasPdf ? `
@@ -5211,7 +5219,6 @@ service cloud.firestore {
               </div>
             </td>
 
-            <!-- Comments -->
             <td class="py-2.5 px-3">
               <button onclick="openLeadCommentModal('${lead.id}')" class="w-full text-left px-2.5 py-1.5 rounded-xl bg-[#0D0D0D] hover:bg-[#202026] border border-[#262629] hover:border-[#48CAED]/50 transition group/cmt">
                 <div class="flex items-center justify-between gap-1.5">
@@ -5224,7 +5231,6 @@ service cloud.firestore {
               </button>
             </td>
 
-            <!-- Actions -->
             <td class="py-2.5 px-3 text-right whitespace-nowrap">
               <div class="inline-flex items-center gap-1">
                 <button type="button" onmousedown="event.preventDefault()" onclick="openLeadDetailModal('${lead.id}')" class="px-2 py-1.5 rounded-lg bg-[#48CAED]/15 hover:bg-[#48CAED]/25 text-[#48CAED] border border-[#48CAED]/35 text-xs font-bold transition">
@@ -7237,11 +7243,15 @@ service cloud.firestore {
       }
       appState.personalSpaces[activePersonalSpaceOwner].notes = document.getElementById('personalSpaceNotesInput').value;
       saveState();
-      showToast(`Saved ${activePersonalSpaceOwner}'s scratchpad notes`);
+      showToast(`Saved ${activePersonalSpaceOwner}'s notes`);
     }
 
-    // Roster Management
+    // Roster Management (Admin & Owner Only)
     function openRosterModal() {
+      if (!isCurrentUserAdmin()) {
+        showToast('Only Admin & Owner can manage or add designers.');
+        return;
+      }
       renderRosterList();
       openModal('rosterModal');
     }
@@ -7267,6 +7277,7 @@ service cloud.firestore {
     }
 
     function renameDesigner(id, field, value) {
+      if (!isCurrentUserAdmin()) return;
       const d = appState.designers.find(x => x.id === id);
       if (!d || !value.trim()) return;
       d[field] = value.trim();
@@ -7280,6 +7291,10 @@ service cloud.firestore {
 
     function addNewDesigner(e) {
       e.preventDefault();
+      if (!isCurrentUserAdmin()) {
+        showToast('Only Admin & Owner can add team members.');
+        return;
+      }
       const input = document.getElementById('newDesignerNameInput');
       const typeSelect = document.getElementById('newMemberTypeSelect');
       const name = input.value.trim();
@@ -7304,6 +7319,7 @@ service cloud.firestore {
     }
 
     function removeDesigner(id) {
+      if (!isCurrentUserAdmin()) return;
       if (appState.designers.length <= 1) return;
       const fallbackDesigner = appState.designers.find(d => d.id !== id && (!d.memberType || d.memberType === 'designer')) || appState.designers.find(d => d.id !== id);
       appState.projects.forEach(p => {
